@@ -75,17 +75,40 @@ const imageStylesByIdOrderSummary: Record<string, React.CSSProperties> = {
 };
 
 const tfBlueLabelSx = {
-    "& label": { color: "#0d47a1" },
-    "& label.Mui-focused": { color: "#0d47a1" },
-
     "& .MuiOutlinedInput-root": {
-        "& fieldset": { borderColor: "#0d47a1" },
-        "&:hover fieldset": { borderColor: "#123b7a" },
+        minHeight: 49,
+        borderRadius: 1.2,
+        bgcolor: "#ffffff",
+        boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+
+        "& fieldset": {
+            borderColor: "rgba(0,0,0,0.14)",
+        },
+
+        "&:hover fieldset": {
+            borderColor: "rgba(13,71,161,0.28)",
+        },
 
         "&.Mui-focused fieldset": {
             borderColor: "#0d47a1",
-            borderWidth: 2,
+            borderWidth: "1.5px",
         },
+    },
+
+    "& .MuiInputLabel-root": {
+        color: "rgba(0,0,0,0.58)",
+        fontWeight: 450,
+        fontSize: "0.88rem",
+    },
+
+    "& .MuiInputLabel-root.Mui-focused": {
+        color: "#0d47a1",
+    },
+
+    "& .MuiInputBase-input": {
+        fontSize: "0.95rem",
+        color: "#333",
+        py: 1.3,
     },
 };
 
