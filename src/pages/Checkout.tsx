@@ -85,8 +85,10 @@ const tfBlueLabelSx = {
             borderColor: "rgba(0,0,0,0.14)",
         },
 
-        "&:hover fieldset": {
-            borderColor: "rgba(13,71,161,0.28)",
+        "@media (hover: hover) and (pointer: fine)": {
+            "&:hover fieldset": {
+                borderColor: "rgba(13,71,161,0.28)",
+            },
         },
 
         "&.Mui-focused fieldset": {
@@ -106,7 +108,10 @@ const tfBlueLabelSx = {
     },
 
     "& .MuiInputBase-input": {
-        fontSize: "0.95rem",
+        fontSize: {
+            xs: "16px",
+            sm: "0.95rem",
+        },
         color: "#333",
         py: 1.3,
     },
@@ -1044,11 +1049,12 @@ export default function Checkout() {
                                             px: { xs: 2, sm: 3, md: 3.5 },
                                             py: 1.5,
                                             zIndex: 10,
+                                            borderBottom: "1px solid rgba(13, 71, 161, 0.12)",
 
                                             backgroundColor:
                                                 checkoutBarFloating
-                                                    ? "#ffe0c7"
-                                                    : "#fffaf2",
+                                                    ? "#d8e8f8"
+                                                    : "#ffffff",
 
                                             boxShadow:
                                                 checkoutBarFloating
