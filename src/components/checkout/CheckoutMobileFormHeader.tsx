@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
@@ -12,13 +12,7 @@ type Props = {
 export default function CheckoutMobileFormHeader({
     onExit,
 }: Props) {
-    const [viewportTop, setViewportTop] = useState(0);
-    const [hideHeader, setHideHeader] = useState(false);
-
-    const lastScrollYRef = useRef(window.scrollY);
-    const reverseScrollRef = useRef(false);
-
-    const initialMountRef = useRef(true);
+    const [visible, setVisible] = useState(true);
 
     const isFormFieldFocused = () => {
         const activeElement = document.activeElement;
@@ -32,181 +26,26 @@ export default function CheckoutMobileFormHeader({
     };
 
     useEffect(() => {
-        reverseScrollRef.current = false;
-        lastScrollYRef.current = window.scrollY;
+        const handleScroll = () => {
+            if (!isFormFieldFocused()) {
+                setVisible(true);
+                return;
+            }
 
-        setHideHeader(false);
-
-        const viewport = window.visualViewport;
-
-        setViewportTop(
-            viewport
-                ? Math.round(viewport.offsetTop)
-                : 0
-        );
-
-        const timer = window.setTimeout(() => {
-            initialMountRef.current = false;
-            lastScrollYRef.current = window.scrollY;
-        }, 450);
-
-        return () => {
-            window.clearTimeout(timer);
+            setVisible(window.scrollY <= 8);
         };
-    }, []);
-
-    useEffect(() => {
-        const viewport = window.visualViewport;
-
-        if (!viewport) return;
-
-        let frame = 0;
-
-        const updatePosition = () => {
-            cancelAnimationFrame(frame);
-
-            frame = requestAnimationFrame(() => {
-                if (!isFormFieldFocused()) {
-                    setViewportTop(0);
-                    return;
-                }
-
-                // During reverse scroll, keep the header
-                // completely out of the viewport logic.
-                if (reverseScrollRef.current) {
-                    return;
-                }
-
-                const nextTop = Math.round(
-                    viewport.offsetTop
-                );
-
-                setViewportTop((currentTop) =>
-                    Math.abs(currentTop - nextTop) >= 2
-                        ? nextTop
-                        : currentTop
-                );
-            });
-        };
-
-        updatePosition();
-
-        viewport.addEventListener(
-            "scroll",
-            updatePosition
-        );
-
-        viewport.addEventListener(
-            "resize",
-            updatePosition
-        );
-
-        return () => {
-            cancelAnimationFrame(frame);
-
-            viewport.removeEventListener(
-                "scroll",
-                updatePosition
-            );
-
-            viewport.removeEventListener(
-                "resize",
-                updatePosition
-            );
-        };
-    }, []);
-
-    useEffect(() => {
-        let showTimer: ReturnType<typeof setTimeout>;
 
         const handleFocusIn = () => {
-            if (!isFormFieldFocused()) return;
 
-            clearTimeout(showTimer);
-
-            reverseScrollRef.current = false;
-            lastScrollYRef.current = window.scrollY;
-
-            setViewportTop(0);
-            setHideHeader(false);
-        };
-
-        const handleScroll = () => {
-            const currentY = window.scrollY;
-
-            if (initialMountRef.current) {
-                lastScrollYRef.current = currentY;
-                return;
-            }
-
-            const previousY = lastScrollYRef.current;
-
-            const delta = currentY - previousY;
-
-            lastScrollYRef.current = currentY;
-
-            if (!isFormFieldFocused()) {
-                clearTimeout(showTimer);
-
-                reverseScrollRef.current = false;
-
-                setHideHeader(false);
-                setViewportTop(0);
-
-                return;
-            }
-
-            if (reverseScrollRef.current) {
-                clearTimeout(showTimer);
-
-                if (currentY <= 2) {
-                    reverseScrollRef.current = false;
-
-                    setViewportTop(0);
-
-                    requestAnimationFrame(() => {
-                        setHideHeader(false);
-                    });
-                }
-
-                return;
-            }
-
-            if (delta < -2) {
-                clearTimeout(showTimer);
-
-                reverseScrollRef.current = true;
-
-                setViewportTop(0);
-                setHideHeader(true);
-
-                return;
-            }
-
-            if (Math.abs(delta) <= 2) {
-                return;
-            }
-
-            if (delta > 2) {
-                clearTimeout(showTimer);
-
-                setHideHeader(true);
-
-                showTimer = setTimeout(() => {
-                    setHideHeader(false);
-                }, 650);
+            if (window.scrollY <= 8) {
+                setVisible(true);
             }
         };
 
         const handleFocusOut = () => {
             window.setTimeout(() => {
                 if (!isFormFieldFocused()) {
-                    clearTimeout(showTimer);
-
-                    reverseScrollRef.current = false;
-
-                    setHideHeader(false);
-                    setViewportTop(0);
+                    setVisible(true);
                 }
             }, 0);
         };
@@ -228,8 +67,6 @@ export default function CheckoutMobileFormHeader({
         );
 
         return () => {
-            clearTimeout(showTimer);
-
             window.removeEventListener(
                 "scroll",
                 handleScroll
@@ -256,8 +93,19 @@ export default function CheckoutMobileFormHeader({
                 right: 0,
                 zIndex: 9999,
                 width: "100%",
-                transform: `translateY(${viewportTop}px)`,
+
+                transform: visible
+                    ? "translateY(0)"
+                    : "translateY(-100%)",
+
+                transition: "transform 220ms ease",
                 willChange: "transform",
+
+                pt: "env(safe-area-inset-top)",
+                bgcolor: "#ffffff",
+
+                borderBottom:
+                    "1px solid rgba(13,71,161,0.08)",
 
                 "&::before": {
                     content: '""',
@@ -273,71 +121,53 @@ export default function CheckoutMobileFormHeader({
         >
             <Box
                 sx={{
-                    transform: hideHeader
-                        ? "translateY(-58px)"
-                        : "translateY(0)",
-
-                    transition:
-                        "transform 280ms cubic-bezier(0.16, 1, 0.3, 1)",
-
-                    willChange: "transform",
-
-                    pt: "env(safe-area-inset-top)",
-                    bgcolor: "#ffffff",
-                    borderBottom:
-                        "1px solid rgba(13,71,161,0.08)",
+                    height: 58,
+                    px: 2,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
                 }}
             >
-                <Box
+                <Button
+                    onClick={onExit}
+                    startIcon={
+                        <ArrowBackRoundedIcon
+                            sx={{ fontSize: 18 }}
+                        />
+                    }
                     sx={{
-                        height: 58,
-                        px: 2,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
+                        minWidth: 0,
+                        px: 0.8,
+                        color: "#0d47a1",
+                        fontWeight: 800,
+                        fontSize: "0.78rem",
+                        letterSpacing: "0.04em",
+                        textTransform: "none",
+                        whiteSpace: "nowrap",
+
+                        "&:hover": {
+                            bgcolor:
+                                "rgba(13,71,161,0.05)",
+                        },
                     }}
                 >
-                    <Button
-                        onClick={onExit}
-                        startIcon={
-                            <ArrowBackRoundedIcon
-                                sx={{ fontSize: 18 }}
-                            />
-                        }
-                        sx={{
-                            minWidth: 0,
-                            px: 0.8,
-                            color: "#0d47a1",
-                            fontWeight: 800,
-                            fontSize: "0.78rem",
-                            letterSpacing: "0.04em",
-                            textTransform: "none",
-                            whiteSpace: "nowrap",
+                    Back to Checkout
+                </Button>
 
-                            "&:hover": {
-                                bgcolor:
-                                    "rgba(13,71,161,0.05)",
-                            },
-                        }}
-                    >
-                        Back to Checkout
-                    </Button>
-
-                    <Box
-                        component="img"
-                        src={FastFuelCheckoutLogo}
-                        alt=""
-                        aria-hidden="true"
-                        sx={{
-                            width: 52,
-                            height: 52,
-                            objectFit: "contain",
-                            opacity: 0.55,
-                            pointerEvents: "none",
-                            userSelect: "none",
-                        }}
-                    />
-                </Box>
+                <Box
+                    component="img"
+                    src={FastFuelCheckoutLogo}
+                    alt=""
+                    aria-hidden="true"
+                    sx={{
+                        width: 52,
+                        height: 52,
+                        objectFit: "contain",
+                        opacity: 0.55,
+                        pointerEvents: "none",
+                        userSelect: "none",
+                    }}
+                />
             </Box>
         </Box>
     );
