@@ -99,12 +99,14 @@ const tfBlueLabelSx = {
 
     "& .MuiInputLabel-root": {
         color: "rgba(0,0,0,0.58)",
-        fontWeight: 450,
+        fontWeight: 440,
         fontSize: "0.88rem",
+        transform: "translate(14px, 15px) scale(1)",
     },
 
-    "& .MuiInputLabel-root.Mui-focused": {
+    "& .MuiInputLabel-root.Mui-focused, & .MuiInputLabel-root.MuiInputLabel-shrink": {
         color: "#0d47a1",
+        transform: "translate(14px, -7px) scale(0.75)",
     },
 
     "& .MuiInputBase-input": {
@@ -1049,11 +1051,11 @@ export default function Checkout() {
                                             px: { xs: 2, sm: 3, md: 3.5 },
                                             py: 1.5,
                                             zIndex: 10,
-                                            borderBottom: "1px solid rgba(13, 71, 161, 0.12)",
+                                            borderBottom: "1px solid rgba(13, 71, 161, 0.14)",
 
                                             backgroundColor:
                                                 checkoutBarFloating
-                                                    ? "#d8e8f8"
+                                                    ? "#ebf2fb"
                                                     : "#ffffff",
 
                                             boxShadow:

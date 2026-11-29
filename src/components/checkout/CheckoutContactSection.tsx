@@ -21,7 +21,7 @@ export default function CheckoutContactSection({
     onEmailChange,
 }: CheckoutContactSectionProps) {
     return (
-        <Box sx={{ mb: 3.2, mt: -1 }}>
+        <Box sx={{ mb: 3.2, mt: { xs: -4, md: -3 } }}>
             <Typography
                 variant="subtitle1"
                 align="center"
@@ -46,7 +46,7 @@ export default function CheckoutContactSection({
                 Contact Info
             </Typography>
 
-            <Stack spacing={1.6}>
+            <Stack spacing={1.4}>
                 <TextField
                     size="small"
                     label="Full Name*"

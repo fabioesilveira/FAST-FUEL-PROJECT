@@ -37,7 +37,7 @@ export default function CheckoutDeliverySection({
     onStreetTextChange,
     onAddressChange,
 }: CheckoutDeliverySectionProps) {
-    const rowSpacing = mobile ? 1.2 : 1.6;
+    const rowSpacing = mobile ? 1.1 : 1.2;
     const wrapperMargin = mobile ? 3.2 : 3;
 
     return (
@@ -66,7 +66,7 @@ export default function CheckoutDeliverySection({
                 Delivery
             </Typography>
 
-            <Stack spacing={1.6}>
+            <Stack spacing={1.4}>
                 <AddressLookup
                     sx={tfBlueLabelSx}
                     requireZip5
@@ -106,24 +106,30 @@ export default function CheckoutDeliverySection({
                     <>
                         <TextField
                             size="small"
-                            label="City*"
+                            label="Apt / Suite"
                             fullWidth
                             variant="outlined"
-                            value={address.city}
+                            value={address.apt}
                             onChange={(e) =>
-                                onAddressChange((prev) => ({ ...prev, city: e.target.value }))
+                                onAddressChange((prev) => ({
+                                    ...prev,
+                                    apt: e.target.value,
+                                }))
                             }
                             sx={tfBlueLabelSx}
                         />
 
                         <TextField
                             size="small"
-                            label="Apt / Suite"
+                            label="City*"
                             fullWidth
                             variant="outlined"
-                            value={address.apt}
+                            value={address.city}
                             onChange={(e) =>
-                                onAddressChange((prev) => ({ ...prev, apt: e.target.value }))
+                                onAddressChange((prev) => ({
+                                    ...prev,
+                                    city: e.target.value,
+                                }))
                             }
                             sx={tfBlueLabelSx}
                         />
@@ -135,7 +141,10 @@ export default function CheckoutDeliverySection({
                                 variant="outlined"
                                 value={address.state}
                                 onChange={(e) =>
-                                    onAddressChange((prev) => ({ ...prev, state: e.target.value }))
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        state: e.target.value,
+                                    }))
                                 }
                                 sx={[tfBlueLabelSx, { flex: 1 }]}
                             />
@@ -146,7 +155,10 @@ export default function CheckoutDeliverySection({
                                 variant="outlined"
                                 value={address.zip}
                                 onChange={(e) =>
-                                    onAddressChange((prev) => ({ ...prev, zip: e.target.value }))
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        zip: e.target.value,
+                                    }))
                                 }
                                 sx={[tfBlueLabelSx, { flex: 1 }]}
                             />
@@ -172,25 +184,31 @@ export default function CheckoutDeliverySection({
                         <Stack direction="row" spacing={rowSpacing}>
                             <TextField
                                 size="small"
+                                label="Apt / Suite"
+                                variant="outlined"
+                                value={address.apt}
+                                onChange={(e) =>
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        apt: e.target.value,
+                                    }))
+                                }
+                                sx={[tfBlueLabelSx, { flex: 4 }]}
+                            />
+
+                            <TextField
+                                size="small"
                                 label="City*"
                                 fullWidth
                                 variant="outlined"
                                 value={address.city}
                                 onChange={(e) =>
-                                    onAddressChange((prev) => ({ ...prev, city: e.target.value }))
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        city: e.target.value,
+                                    }))
                                 }
                                 sx={[tfBlueLabelSx, { flex: 6 }]}
-                            />
-
-                            <TextField
-                                size="small"
-                                label="Apt / Suite"
-                                variant="outlined"
-                                value={address.apt}
-                                onChange={(e) =>
-                                    onAddressChange((prev) => ({ ...prev, apt: e.target.value }))
-                                }
-                                sx={[tfBlueLabelSx, { flex: 4 }]}
                             />
                         </Stack>
 
@@ -201,7 +219,10 @@ export default function CheckoutDeliverySection({
                                 variant="outlined"
                                 value={address.state}
                                 onChange={(e) =>
-                                    onAddressChange((prev) => ({ ...prev, state: e.target.value }))
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        state: e.target.value,
+                                    }))
                                 }
                                 sx={[tfBlueLabelSx, { flex: 4.5 }]}
                             />
@@ -212,7 +233,10 @@ export default function CheckoutDeliverySection({
                                 variant="outlined"
                                 value={address.zip}
                                 onChange={(e) =>
-                                    onAddressChange((prev) => ({ ...prev, zip: e.target.value }))
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        zip: e.target.value,
+                                    }))
                                 }
                                 sx={[tfBlueLabelSx, { flex: 3 }]}
                             />
@@ -237,7 +261,11 @@ export default function CheckoutDeliverySection({
 
                 <Typography
                     align="center"
-                    sx={{ mt: mobile ? 0.3 : 0.6, fontSize: "0.75rem", color: "text.secondary" }}
+                    sx={{
+                        mt: mobile ? 0.3 : 0.6,
+                        fontSize: "0.75rem",
+                        color: "text.secondary",
+                    }}
                 >
                     Start typing and select an address from the suggestions.
                 </Typography>
