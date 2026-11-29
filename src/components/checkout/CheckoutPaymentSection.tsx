@@ -139,7 +139,7 @@ const CheckoutPaymentSection = forwardRef<
                 align="center"
                 sx={{
                     mt: 1,
-                    mb: 1.5,
+                    mb: -0.8,
                     fontSize: "0.77rem",
                     color: "text.secondary",
                 }}

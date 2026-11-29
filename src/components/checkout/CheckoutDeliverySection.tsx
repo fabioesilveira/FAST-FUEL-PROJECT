@@ -104,35 +104,35 @@ export default function CheckoutDeliverySection({
 
                 {mobile ? (
                     <>
-                        <TextField
-                            size="small"
-                            label="Apt / Suite"
-                            fullWidth
-                            variant="outlined"
-                            value={address.apt}
-                            onChange={(e) =>
-                                onAddressChange((prev) => ({
-                                    ...prev,
-                                    apt: e.target.value,
-                                }))
-                            }
-                            sx={tfBlueLabelSx}
-                        />
+                        <Stack direction="row" spacing={rowSpacing}>
+                            <TextField
+                                size="small"
+                                label="Apt / Suite"
+                                variant="outlined"
+                                value={address.apt}
+                                onChange={(e) =>
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        apt: e.target.value,
+                                    }))
+                                }
+                                sx={[tfBlueLabelSx, { flex: 3 }]}
+                            />
 
-                        <TextField
-                            size="small"
-                            label="City*"
-                            fullWidth
-                            variant="outlined"
-                            value={address.city}
-                            onChange={(e) =>
-                                onAddressChange((prev) => ({
-                                    ...prev,
-                                    city: e.target.value,
-                                }))
-                            }
-                            sx={tfBlueLabelSx}
-                        />
+                            <TextField
+                                size="small"
+                                label="City*"
+                                variant="outlined"
+                                value={address.city}
+                                onChange={(e) =>
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        city: e.target.value,
+                                    }))
+                                }
+                                sx={[tfBlueLabelSx, { flex: 7 }]}
+                            />
+                        </Stack>
 
                         <Stack direction="row" spacing={rowSpacing}>
                             <TextField
@@ -146,7 +146,7 @@ export default function CheckoutDeliverySection({
                                         state: e.target.value,
                                     }))
                                 }
-                                sx={[tfBlueLabelSx, { flex: 1 }]}
+                                sx={[tfBlueLabelSx, { flex: 4.5 }]}
                             />
 
                             <TextField
@@ -160,24 +160,24 @@ export default function CheckoutDeliverySection({
                                         zip: e.target.value,
                                     }))
                                 }
-                                sx={[tfBlueLabelSx, { flex: 1 }]}
+                                sx={[tfBlueLabelSx, { flex: 3 }]}
+                            />
+
+                            <TextField
+                                size="small"
+                                label="Country*"
+                                placeholder="USA"
+                                variant="outlined"
+                                value={address.country}
+                                onChange={(e) =>
+                                    onAddressChange((prev) => ({
+                                        ...prev,
+                                        country: e.target.value,
+                                    }))
+                                }
+                                sx={[tfBlueLabelSx, { flex: 2.5 }]}
                             />
                         </Stack>
-
-                        <TextField
-                            size="small"
-                            label="Country*"
-                            placeholder="USA"
-                            variant="outlined"
-                            value={address.country}
-                            onChange={(e) =>
-                                onAddressChange((prev) => ({
-                                    ...prev,
-                                    country: e.target.value,
-                                }))
-                            }
-                            sx={tfBlueLabelSx}
-                        />
                     </>
                 ) : (
                     <>
@@ -193,7 +193,7 @@ export default function CheckoutDeliverySection({
                                         apt: e.target.value,
                                     }))
                                 }
-                                sx={[tfBlueLabelSx, { flex: 4 }]}
+                                sx={[tfBlueLabelSx, { flex: 3 }]}
                             />
 
                             <TextField
@@ -208,7 +208,7 @@ export default function CheckoutDeliverySection({
                                         city: e.target.value,
                                     }))
                                 }
-                                sx={[tfBlueLabelSx, { flex: 6 }]}
+                                sx={[tfBlueLabelSx, { flex: 7 }]}
                             />
                         </Stack>
 
