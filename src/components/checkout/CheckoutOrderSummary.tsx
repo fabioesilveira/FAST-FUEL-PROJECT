@@ -48,7 +48,7 @@ export default function CheckoutOrderSummary({
     const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
     return (
-        <Box sx={{ mb: 3 }}>
+        <Box sx={{ mb: 1 }}>
             <Box
                 sx={{
                     display: "flex",

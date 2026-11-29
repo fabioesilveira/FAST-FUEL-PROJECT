@@ -91,7 +91,7 @@ export default function CheckoutMobileFormHeader({
                 top: 0,
                 left: 0,
                 right: 0,
-                zIndex: 9999,
+                zIndex: (theme) => theme.zIndex.appBar + 1,
                 width: "100%",
 
                 transform: visible

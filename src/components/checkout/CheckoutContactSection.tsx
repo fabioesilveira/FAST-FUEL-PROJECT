@@ -21,7 +21,7 @@ export default function CheckoutContactSection({
     onEmailChange,
 }: CheckoutContactSectionProps) {
     return (
-        <Box sx={{ mb: 3.2, mt: { xs: -4, md: -3 } }}>
+        <Box sx={{ mb: 3.2 }}>
             <Typography
                 variant="subtitle1"
                 align="center"
