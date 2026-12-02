@@ -8,6 +8,7 @@ type CheckoutContactSectionProps = {
     email: string;
     isLogged: boolean;
     tfBlueLabelSx: any;
+    mobile?: boolean;
     isEditingForm?: boolean;
     onFullNameChange: (value: string) => void;
     onEmailChange: (value: string) => void;
@@ -19,11 +20,20 @@ export default function CheckoutContactSection({
     isLogged,
     tfBlueLabelSx,
     isEditingForm = false,
+    mobile = false,
     onFullNameChange,
     onEmailChange,
 }: CheckoutContactSectionProps) {
     return (
-        <Box sx={{ mb: 3.2 }}>
+        <Box
+            sx={{
+                mb: 3.2,
+                mt: isEditingForm
+                    ? 0.5
+                    : mobile
+                        ? -2
+                        : -0.5,
+            }}>
             <Typography
                 variant="subtitle1"
                 align="center"
@@ -41,7 +51,7 @@ export default function CheckoutContactSection({
                         borderRadius: 999,
                         bgcolor: "#0d47a1",
                         mx: "auto",
-                        mt: isEditingForm ? 0 : -1.5,
+                        mt: 0.9
                     },
                 }}
             >
