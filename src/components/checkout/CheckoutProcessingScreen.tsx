@@ -19,7 +19,7 @@ export default function CheckoutProcessingScreen({
                     alignItems: "center",
                     textAlign: "center",
                     px: 3,
-                    pt: "calc(100px + env(safe-area-inset-top))",
+                    pt: "calc(130px + env(safe-area-inset-top))",
                     pb: "calc(50px + env(safe-area-inset-bottom))",
                     bgcolor: "#fff",
                     "@keyframes ffPulseFloat": {
@@ -100,9 +100,9 @@ export default function CheckoutProcessingScreen({
         <Box
             sx={{
                 flex: 1,
-                px: { xs: 2.5, sm: 3 },
+                px: { xs: 2.5, sm: 2.8 },
                 py: { xs: 3.5, sm: 6 },
-                mt: { xs: 3, sm: 3, md: 3 },
+                mt: { xs: 3, sm: 3, md: 3.5 },
                 maxWidth: 500,
                 mx: "auto",
                 display: "flex",

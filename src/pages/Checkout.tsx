@@ -19,6 +19,7 @@ import CheckoutContactSection from "../components/checkout/CheckoutContactSectio
 import CheckoutPaymentSection, {
     type StripePaymentHandle,
 } from "../components/checkout/CheckoutPaymentSection";
+import CheckoutStatusHeader from "../components/checkout/CheckoutStatusHeader";
 import CheckoutDeliverySection from "../components/checkout/CheckoutDeliverySection";
 import CheckoutSignInDialog from "./../components/checkout/CheckoutSignInDialog";
 import CheckoutMobileForm from "../components/checkout/CheckoutMobileForm";
@@ -712,13 +713,6 @@ export default function Checkout() {
         loadPaymentIntent();
     }, [order]);
 
-    const desktopTitle =
-        screen === "processing"
-            ? ""
-            : screen === "confirmed"
-                ? "Thank you"
-                : "Checkout";
-
     if (isMobile) {
         return (
             <>
@@ -736,6 +730,10 @@ export default function Checkout() {
                     <CheckoutMobileFormHeader
                         onExit={() => setIsEditingForm(false)}
                     />
+                )}
+
+                {(screen === "processing" || screen === "confirmed") && (
+                    <CheckoutStatusHeader />
                 )}
 
                 {screen === "form" &&
@@ -815,10 +813,14 @@ export default function Checkout() {
                 onSuccess={handleCheckoutSignInSuccess}
             />
 
-            <CheckoutTitleBar
-                title={desktopTitle}
-                showExit={screen === "form"}
-            />
+            {screen === "form" ? (
+                <CheckoutTitleBar
+                    title="Checkout"
+                    showExit
+                />
+            ) : (
+                <CheckoutStatusHeader />
+            )}
 
             <Box
                 sx={{
@@ -928,9 +930,15 @@ export default function Checkout() {
                             bgcolor: "background.paper",
                             height: {
                                 xs: "calc(100dvh - 200px)",
-                                md: "calc(100vh - 100px)",
+                                md:
+                                    screen === "processing"
+                                        ? "calc(100vh - 110px)"
+                                        : "calc(100vh - 100px)",
                             },
-                            maxHeight: 750,
+                            maxHeight:
+                                screen === "processing"
+                                    ? 749.2
+                                    : 750,
                             overflow: "hidden",
                             display: "flex",
                             flexDirection: "column",
@@ -1051,7 +1059,8 @@ export default function Checkout() {
                                             px: { xs: 2, sm: 3, md: 3.5 },
                                             py: 1.5,
                                             zIndex: 10,
-                                            borderBottom: "1px solid rgba(13, 71, 161, 0.14)",
+                                            borderBottom:
+                                                "1px solid rgba(13, 71, 161, 0.14)",
 
                                             backgroundColor:
                                                 checkoutBarFloating
@@ -1087,10 +1096,8 @@ export default function Checkout() {
                                                 <Typography
                                                     sx={{
                                                         fontSize: 12,
-                                                        letterSpacing:
-                                                            "0.12em",
-                                                        textTransform:
-                                                            "uppercase",
+                                                        letterSpacing: "0.12em",
+                                                        textTransform: "uppercase",
                                                         color: "#0d47a1",
                                                     }}
                                                 >
