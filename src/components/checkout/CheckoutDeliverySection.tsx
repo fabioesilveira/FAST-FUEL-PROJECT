@@ -37,7 +37,7 @@ export default function CheckoutDeliverySection({
     onStreetTextChange,
     onAddressChange,
 }: CheckoutDeliverySectionProps) {
-    const rowSpacing = mobile ? 1.1 : 1.2;
+    const rowSpacing = mobile ? 1 : 1.1;
     const wrapperMargin = mobile ? 3.2 : 3;
 
     return (
@@ -66,7 +66,7 @@ export default function CheckoutDeliverySection({
                 Delivery
             </Typography>
 
-            <Stack spacing={1.4}>
+            <Stack spacing={1.3}>
                 <AddressLookup
                     sx={tfBlueLabelSx}
                     requireZip5

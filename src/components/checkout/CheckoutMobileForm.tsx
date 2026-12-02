@@ -194,6 +194,7 @@ export default function CheckoutMobileForm({
                     fullName={fullName}
                     email={email}
                     isLogged={isLogged}
+                    isEditingForm={isEditingForm}
                     tfBlueLabelSx={tfBlueLabelSx}
                     onFullNameChange={onFullNameChange}
                     onEmailChange={onEmailChange}

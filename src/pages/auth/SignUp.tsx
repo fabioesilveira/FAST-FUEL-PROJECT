@@ -492,7 +492,7 @@ export default function SignUp() {
                             display: "flex",
                             justifyContent: "center",
                             px: 2,
-                            pt: { xs: "110px", md: "140px" },
+                            pt: { xs: "110px", md: "155px" },
                             pb: { xs: 1, md: 6 },
                             minHeight: 0,
                             zIndex: 1,

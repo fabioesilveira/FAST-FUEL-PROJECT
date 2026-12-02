@@ -8,6 +8,7 @@ type CheckoutContactSectionProps = {
     email: string;
     isLogged: boolean;
     tfBlueLabelSx: any;
+    isEditingForm?: boolean;
     onFullNameChange: (value: string) => void;
     onEmailChange: (value: string) => void;
 };
@@ -17,6 +18,7 @@ export default function CheckoutContactSection({
     email,
     isLogged,
     tfBlueLabelSx,
+    isEditingForm = false,
     onFullNameChange,
     onEmailChange,
 }: CheckoutContactSectionProps) {
@@ -39,14 +41,14 @@ export default function CheckoutContactSection({
                         borderRadius: 999,
                         bgcolor: "#0d47a1",
                         mx: "auto",
-                        mt: 0.8,
+                        mt: isEditingForm ? 0 : -1.5,
                     },
                 }}
             >
                 Contact Info
             </Typography>
 
-            <Stack spacing={1.4}>
+            <Stack spacing={1.3}>
                 <TextField
                     size="small"
                     label="Full Name*"
