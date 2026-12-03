@@ -83,7 +83,7 @@ export default function FastThruOrderPanel({
                     },
                     py: {
                         xs: 1.1,
-                        md: 1.15
+                        md: 1.20
                     },
 
                     display: "flex",

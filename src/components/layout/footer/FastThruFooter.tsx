@@ -13,7 +13,7 @@ export default function FastThruFooter() {
 
                     position: "fixed",
                     right: 355,
-                    bottom: 34.5,
+                    bottom: 31.5,
 
                     fontSize: "0.79rem",
                     fontWeight: 700,
@@ -42,7 +42,7 @@ export default function FastThruFooter() {
                     right: 0,
                     bottom: 0,
 
-                    height: "30px",
+                    height: "26px",
 
                     bgcolor: "#e65100",
 
