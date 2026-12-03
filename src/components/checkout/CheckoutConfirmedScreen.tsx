@@ -40,7 +40,7 @@ export default function CheckoutConfirmedScreen({
                     display: "flex",
                     justifyContent: "center",
                     px: 0,
-                    pt: "calc(70px + env(safe-area-inset-top))",
+                    pt: "calc(105px + env(safe-area-inset-top))",
                     pb: "calc(24.5px + env(safe-area-inset-bottom))",
                     bgcolor: "#fff",
                 }}
@@ -64,7 +64,7 @@ export default function CheckoutConfirmedScreen({
                             alignItems: "center",
                             textAlign: "center",
                             px: 2.6,
-                            pt: 1.5,
+                            pt: 0.2,
                             pb: 3.2,
                         }}
                     >
@@ -240,7 +240,7 @@ export default function CheckoutConfirmedScreen({
             sx={{
                 flex: 1,
                 px: { xs: 2.5, sm: 5 },
-                pt: { xs: 3.5, sm: 6, md: 6 },
+                pt: { xs: 3.5, sm: 6, md: 6.2 },
                 pb: { xs: 3.5, sm: 6 },
                 maxWidth: 500,
                 mx: "auto",
@@ -258,7 +258,7 @@ export default function CheckoutConfirmedScreen({
                     fontWeight: 900,
                     textTransform: "uppercase",
                     letterSpacing: "0.14em",
-                    fontSize: "clamp(1.62rem, 4.8vw, 1.80rem)",
+                    fontSize: "clamp(1.62rem, 4.8vw, 1.72rem)",
                     mt: 0.2,
                     textShadow: "1px 1px 0 rgba(230, 81, 0, 0.20)",
                 }}

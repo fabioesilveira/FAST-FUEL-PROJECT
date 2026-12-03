@@ -931,12 +931,12 @@ export default function Checkout() {
                             height: {
                                 xs: "calc(100dvh - 200px)",
                                 md:
-                                    screen === "processing"
+                                    screen === "processing" || screen === "confirmed"
                                         ? "calc(100vh - 110px)"
                                         : "calc(100vh - 100px)",
                             },
                             maxHeight:
-                                screen === "processing"
+                                screen === "processing" || screen === "confirmed"
                                     ? 749.2
                                     : 750,
                             overflow: "hidden",
