@@ -370,7 +370,12 @@ export default function AdminOrderCard({
                     gap={1.5}
                     sx={{
                         mt: 1.1,
-                        mb: -0.3,
+                        mb:
+                            activeKey === "in_progress" && o.status === "sent"
+                                ? -0.1
+                                : activeKey === "completed"
+                                    ? 0.15
+                                    : -0.3,
                     }}
                 >
                     <Typography
@@ -480,7 +485,7 @@ export default function AdminOrderCard({
                                     letterSpacing: "0.04em",
                                     textAlign: "right",
                                     whiteSpace: "nowrap",
-                                    transform: "translateY(-1px)",
+                                    transform: "translate(-5px, -1px)",
                                 }}
                             >
                                 Awaiting delivery confirmation
