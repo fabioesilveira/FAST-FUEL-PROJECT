@@ -288,12 +288,12 @@ export default function AdminOrderCard({
                                 minHeight: 22,
                                 px: 1,
                                 py: 0,
-                                fontSize: "0.69rem",
+                                fontSize: "0.68rem",
                                 letterSpacing: "0.08em",
                                 textTransform: "uppercase",
                                 fontWeight: 900,
                                 color: "rgba(0,0,0,0.65)",
-                                transform: "translateY(-3px)",
+                                transform: "translateY(-4px)",
 
                                 "& .MuiButton-endIcon": {
                                     marginLeft: "3px",
@@ -384,7 +384,7 @@ export default function AdminOrderCard({
                     gap={1.5}
                     sx={{
                         mt: 1.1,
-                        mb: 0.3,
+                        mb: -0.3,
                     }}
                 >
                     <Typography
@@ -428,10 +428,10 @@ export default function AdminOrderCard({
                                 height: { xs: 30, sm: 32 },
                                 px: 1.8,
                                 borderRadius: 999,
-                                bgcolor: "#2f63e9",
+                                bgcolor: "#1e5bb8",
                                 color: "#ffffff",
                                 fontWeight: 800,
-                                transform: "translateY(-3px)",
+                                transform: "translateY(-2px)",
                                 textTransform: "none",
                                 fontSize: {
                                     xs: "0.72rem",
@@ -440,7 +440,7 @@ export default function AdminOrderCard({
                                 letterSpacing: "0.01em",
 
                                 "&:hover": {
-                                    bgcolor: "#2455d8",
+                                    bgcolor: "#164a96",
                                 },
                             }}
                         >
@@ -460,7 +460,7 @@ export default function AdminOrderCard({
                                 height: { xs: 30, sm: 32 },
                                 px: 1.8,
                                 borderRadius: 999,
-                                bgcolor: "#2f63e9",
+                                bgcolor: "#1e5bb8",
                                 color: "#ffffff",
                                 fontWeight: 800,
                                 textTransform: "none",
@@ -469,13 +469,9 @@ export default function AdminOrderCard({
                                     sm: "0.76rem",
                                 },
                                 letterSpacing: "0.01em",
-                                boxShadow:
-                                    "0 5px 12px rgba(47,99,233,0.30)",
 
                                 "&:hover": {
-                                    bgcolor: "#2455d8",
-                                    boxShadow:
-                                        "0 7px 15px rgba(47,99,233,0.35)",
+                                    bgcolor: "#164a96",
                                 },
                             }}
                         >
