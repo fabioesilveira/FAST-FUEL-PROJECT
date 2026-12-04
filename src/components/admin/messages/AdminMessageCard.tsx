@@ -204,7 +204,7 @@ export default function AdminMessageCard({
                                 textTransform: "uppercase",
                                 fontWeight: 900,
                                 color: "rgba(0,0,0,0.65)",
-                                transform: "translateY(-6px)",
+                                transform: { xs: "translateY(-7px)", md: "translateY(-6px)" },
 
                                 "& .MuiButton-endIcon": {
                                     marginLeft: {

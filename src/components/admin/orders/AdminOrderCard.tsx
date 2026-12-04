@@ -192,7 +192,7 @@ export default function AdminOrderCard({
                                 letterSpacing: "0.06em",
                                 textTransform: "uppercase",
                                 fontWeight: 900,
-                                transform: "translateY(-4px)",
+                                transform: "translateY(-5px)",
                                 color: "rgba(0,0,0,0.65)",
 
                                 "& .MuiButton-endIcon": {
@@ -372,7 +372,7 @@ export default function AdminOrderCard({
                         mt: 1.1,
                         mb:
                             activeKey === "in_progress" && o.status === "sent"
-                                ? -0.1
+                                ? 0.1
                                 : activeKey === "completed"
                                     ? 0.15
                                     : -0.3,
