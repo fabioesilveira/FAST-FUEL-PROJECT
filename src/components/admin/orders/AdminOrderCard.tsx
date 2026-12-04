@@ -279,7 +279,7 @@ export default function AdminOrderCard({
                                 textTransform: "uppercase",
                                 fontWeight: 900,
                                 color: "rgba(0,0,0,0.65)",
-                                transform: "translateY(-5px)",
+                                transform: "translateY(-7px)",
 
                                 "& .MuiButton-endIcon": {
                                     marginLeft: "3px",
@@ -480,7 +480,7 @@ export default function AdminOrderCard({
                                     letterSpacing: "0.04em",
                                     textAlign: "right",
                                     whiteSpace: "nowrap",
-                                    transform: "translateY(-3px)",
+                                    transform: "translateY(-1px)",
                                 }}
                             >
                                 Awaiting delivery confirmation
