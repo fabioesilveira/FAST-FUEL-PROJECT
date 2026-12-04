@@ -265,6 +265,7 @@ export default function AdminOrderCard({
                                     sx={{
                                         color: "#e65100",
                                         fontSize: "0.72rem",
+                                        transform: "translateY(-2px)",
                                         fontWeight: 800,
                                         letterSpacing: "0.04em",
                                         whiteSpace: "nowrap",
@@ -428,10 +429,10 @@ export default function AdminOrderCard({
                                 height: { xs: 30, sm: 32 },
                                 px: 1.8,
                                 borderRadius: 999,
-                                bgcolor: "#1e5bb8",
+                                bgcolor: "#1e5bb8 ",
                                 color: "#ffffff",
                                 fontWeight: 800,
-                                transform: "translateY(-2px)",
+                                transform: "translateY(-3px)",
                                 textTransform: "none",
                                 fontSize: {
                                     xs: "0.72rem",
@@ -462,6 +463,7 @@ export default function AdminOrderCard({
                                 borderRadius: 999,
                                 bgcolor: "#1e5bb8",
                                 color: "#ffffff",
+                                transform: "translateY(-3px)",
                                 fontWeight: 800,
                                 textTransform: "none",
                                 fontSize: {
