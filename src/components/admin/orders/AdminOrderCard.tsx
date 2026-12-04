@@ -192,7 +192,7 @@ export default function AdminOrderCard({
                                 letterSpacing: "0.06em",
                                 textTransform: "uppercase",
                                 fontWeight: 900,
-                                transform: "translateY(-3px)",
+                                transform: "translateY(-4px)",
                                 color: "rgba(0,0,0,0.65)",
 
                                 "& .MuiButton-endIcon": {
@@ -259,21 +259,6 @@ export default function AdminOrderCard({
                         alignItems="center"
                         gap={0.6}
                     >
-                        {activeKey === "in_progress" &&
-                            o.status === "sent" && (
-                                <Typography
-                                    sx={{
-                                        color: "#e65100",
-                                        fontSize: "0.72rem",
-                                        transform: "translateY(-2px)",
-                                        fontWeight: 800,
-                                        letterSpacing: "0.04em",
-                                        whiteSpace: "nowrap",
-                                    }}
-                                >
-                                    Awaiting delivery confirmation
-                                </Typography>
-                            )}
 
                         <Button
                             size="small"
@@ -294,7 +279,7 @@ export default function AdminOrderCard({
                                 textTransform: "uppercase",
                                 fontWeight: 900,
                                 color: "rgba(0,0,0,0.65)",
-                                transform: "translateY(-4px)",
+                                transform: "translateY(-5px)",
 
                                 "& .MuiButton-endIcon": {
                                     marginLeft: "3px",
@@ -429,7 +414,7 @@ export default function AdminOrderCard({
                                 height: { xs: 30, sm: 32 },
                                 px: 1.8,
                                 borderRadius: 999,
-                                bgcolor: "#1e5bb8 ",
+                                bgcolor: "#1e5bb8",
                                 color: "#ffffff",
                                 fontWeight: 800,
                                 transform: "translateY(-3px)",
@@ -480,6 +465,27 @@ export default function AdminOrderCard({
                             Mark sent
                         </Button>
                     )}
+
+                    {activeKey === "in_progress" &&
+                        o.status === "sent" && (
+                            <Typography
+                                sx={{
+                                    flexShrink: 0,
+                                    color: "#e65100",
+                                    fontSize: {
+                                        xs: "0.64rem",
+                                        sm: "0.72rem",
+                                    },
+                                    fontWeight: 800,
+                                    letterSpacing: "0.04em",
+                                    textAlign: "right",
+                                    whiteSpace: "nowrap",
+                                    transform: "translateY(-3px)",
+                                }}
+                            >
+                                Awaiting delivery confirmation
+                            </Typography>
+                        )}
                 </Stack>
             </Stack>
         </Paper>
