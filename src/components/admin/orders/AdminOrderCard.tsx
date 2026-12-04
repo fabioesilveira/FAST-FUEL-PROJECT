@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
     Box,
     Button,
@@ -5,9 +6,7 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
-
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-
 import {
     safeParseJson,
     cleanProductName,
@@ -36,6 +35,7 @@ type Sale = {
     delivery_address: any;
     payment_status: string | null;
     payment_method: string | null;
+    created_at: string;
 };
 
 type Props = {
@@ -73,14 +73,39 @@ export default function AdminOrderCard({
         qty: Number(it?.qty ?? 1),
     }));
 
-    const isNewOrder =
-        activeKey === "received" && o.status === "received";
-
     const showAccept =
         activeKey === "received" && o.status === "received";
 
     const showMarkSent =
         activeKey === "in_progress" && o.status === "in_progress";
+
+    const [isNewOrder, setIsNewOrder] = useState(false);
+
+    useEffect(() => {
+        if (activeKey !== "received" || o.status !== "received") {
+            setIsNewOrder(false);
+            return;
+        }
+
+        const createdAt = new Date(o.created_at).getTime();
+        const expiresAt = createdAt + 60 * 60 * 1000;
+        const remaining = expiresAt - Date.now();
+
+        if (remaining <= 0) {
+            setIsNewOrder(false);
+            return;
+        }
+
+        setIsNewOrder(true);
+
+        const timer = window.setTimeout(() => {
+            setIsNewOrder(false);
+        }, remaining);
+
+        return () => {
+            window.clearTimeout(timer);
+        };
+    }, [o.created_at, o.status, activeKey]);
 
     return (
         <Paper
@@ -94,38 +119,6 @@ export default function AdminOrderCard({
                 overflow: "visible",
             }}
         >
-            {/* NEW */}
-            {isNewOrder && (
-                <Box
-                    sx={{
-                        position: "absolute",
-                        top: -8,
-                        left: 16,
-                        px: 0.9,
-                        pt: 0.35,
-                        pb: 0.15,
-                        bgcolor: "#fff4e1",
-                        border: "1px solid rgba(230, 81, 0, 0.28)",
-                        borderBottom: "none",
-                        borderRadius: "6px 6px 0 0",
-                        zIndex: 2,
-                    }}
-                >
-                    <Typography
-                        sx={{
-                            color: "#2e7d32",
-                            fontSize: { xs: "0.61rem", sm: "0.66rem" },
-                            fontWeight: 900,
-                            letterSpacing: "0.12em",
-                            textTransform: "uppercase",
-                            lineHeight: 1,
-                        }}
-                    >
-                        New
-                    </Typography>
-                </Box>
-            )}
-
             <Stack
                 sx={{
                     mt: { xs: 0, sm: -0.2, md: -0.2 },
@@ -166,6 +159,23 @@ export default function AdminOrderCard({
                             >
                                 {" "}• #{o.id}
                             </Box>
+
+                            {isNewOrder && (
+                                <Box
+                                    component="span"
+                                    sx={{
+                                        ml: 0.8,
+                                        color: "#2e7d32",
+                                        fontWeight: 900,
+                                        fontSize: "0.62rem",
+                                        letterSpacing: "0.10em",
+                                        textTransform: "uppercase",
+                                        verticalAlign: "middle",
+                                    }}
+                                >
+                                    New
+                                </Box>
+                            )}
                         </Typography>
 
                         <Button
@@ -225,6 +235,23 @@ export default function AdminOrderCard({
                         >
                             {" "}• #{o.id}
                         </Box>
+
+                        {isNewOrder && (
+                            <Box
+                                component="span"
+                                sx={{
+                                    ml: 0.8,
+                                    color: "#2e7d32",
+                                    fontWeight: 900,
+                                    fontSize: "0.66rem",
+                                    letterSpacing: "0.10em",
+                                    textTransform: "uppercase",
+                                    verticalAlign: "middle",
+                                }}
+                            >
+                                New
+                            </Box>
+                        )}
                     </Typography>
 
                     <Stack
@@ -266,7 +293,7 @@ export default function AdminOrderCard({
                                 textTransform: "uppercase",
                                 fontWeight: 900,
                                 color: "rgba(0,0,0,0.65)",
-                                transform: "translateY(-2px)",
+                                transform: "translateY(-3px)",
 
                                 "& .MuiButton-endIcon": {
                                     marginLeft: "3px",
@@ -404,19 +431,16 @@ export default function AdminOrderCard({
                                 bgcolor: "#2f63e9",
                                 color: "#ffffff",
                                 fontWeight: 800,
+                                transform: "translateY(-3px)",
                                 textTransform: "none",
                                 fontSize: {
                                     xs: "0.72rem",
                                     sm: "0.78rem",
                                 },
                                 letterSpacing: "0.01em",
-                                boxShadow:
-                                    "0 5px 12px rgba(47,99,233,0.30)",
 
                                 "&:hover": {
                                     bgcolor: "#2455d8",
-                                    boxShadow:
-                                        "0 7px 15px rgba(47,99,233,0.35)",
                                 },
                             }}
                         >
