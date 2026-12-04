@@ -279,7 +279,7 @@ export default function AdminOrderCard({
                                 textTransform: "uppercase",
                                 fontWeight: 900,
                                 color: "rgba(0,0,0,0.65)",
-                                transform: "translateY(-7px)",
+                                transform: "translateY(-6px)",
 
                                 "& .MuiButton-endIcon": {
                                     marginLeft: "3px",

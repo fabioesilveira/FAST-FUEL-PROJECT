@@ -95,18 +95,21 @@ export default function AdminMessageCard({
                                 variant="contained"
                                 onClick={() => onMarkAsAnswered(m.id)}
                                 sx={{
-                                    borderRadius: 2,
+                                    flexShrink: 0,
+                                    minWidth: { xs: 84, sm: 94 },
+                                    height: { xs: 30, sm: 32 },
+                                    px: 1.8,
+                                    borderRadius: 999,
                                     bgcolor: "#1e5bb8",
-                                    color: "#fff",
-                                    fontWeight: 900,
-                                    textTransform: "uppercase",
-                                    letterSpacing: "0.08em",
-                                    fontSize: { xs: "0.60rem", sm: "0.68rem" },
-                                    px: { xs: 0.9, sm: 1.3 },
-                                    py: 0,
-                                    minWidth: { xs: 92, sm: 120 },
-                                    height: { xs: 23, sm: 28 },
-                                    lineHeight: 1,
+                                    color: "#ffffff",
+                                    fontWeight: 800,
+                                    transform: "translateY(-3px)",
+                                    textTransform: "none",
+                                    fontSize: {
+                                        xs: "0.72rem",
+                                        sm: "0.78rem",
+                                    },
+                                    letterSpacing: "0.01em",
 
                                     "&:hover": {
                                         bgcolor: "#164a96",
@@ -147,7 +150,7 @@ export default function AdminMessageCard({
 
                                 fontSize: {
                                     xs: "0.64rem",
-                                    sm: "0.69rem",
+                                    sm: "0.68rem",
                                 },
 
                                 letterSpacing: {
@@ -158,7 +161,7 @@ export default function AdminMessageCard({
                                 textTransform: "uppercase",
                                 fontWeight: 900,
                                 color: "rgba(0,0,0,0.65)",
-                                transform: "translateY(-2px)",
+                                transform: "translateY(-6px)",
 
                                 "& .MuiButton-endIcon": {
                                     marginLeft: {
