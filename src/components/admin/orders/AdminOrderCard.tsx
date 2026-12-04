@@ -462,7 +462,7 @@ export default function AdminOrderCard({
                                 },
                             }}
                         >
-                            Mark sent
+                            Sent
                         </Button>
                     )}
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
     Box,
     Button,
@@ -5,9 +6,7 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
-
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-
 import { formatPhoneUS } from "./adminMessagesUtils";
 
 type ContactMsg = {
@@ -19,6 +18,7 @@ type ContactMsg = {
     subject: string;
     message: string;
     replied_at: string | null;
+    created_at: string;
 };
 
 type Props = {
@@ -40,6 +40,34 @@ export default function AdminMessageCard({
     onOpenTimeline,
     onMarkAsAnswered,
 }: Props) {
+    const [isNewMessage, setIsNewMessage] = useState(false);
+
+    useEffect(() => {
+        if (activeKey !== "received") {
+            setIsNewMessage(false);
+            return;
+        }
+
+        const createdAt = new Date(m.created_at).getTime();
+        const expiresAt = createdAt + 60 * 60 * 1000;
+        const remaining = expiresAt - Date.now();
+
+        if (remaining <= 0) {
+            setIsNewMessage(false);
+            return;
+        }
+
+        setIsNewMessage(true);
+
+        const timer = window.setTimeout(() => {
+            setIsNewMessage(false);
+        }, remaining);
+
+        return () => {
+            window.clearTimeout(timer);
+        };
+    }, [m.created_at, activeKey]);
+
     return (
         <Paper
             elevation={0}
@@ -67,6 +95,7 @@ export default function AdminMessageCard({
                             fontWeight: 900,
                             color: "#1e5bb8",
                             lineHeight: 1.1,
+                            minWidth: 0,
                         }}
                     >
                         {m.subject}
@@ -81,6 +110,26 @@ export default function AdminMessageCard({
                         >
                             {" "}• #{m.id}
                         </Box>
+
+                        {isNewMessage && (
+                            <Box
+                                component="span"
+                                sx={{
+                                    ml: 0.8,
+                                    color: "#2e7d32",
+                                    fontWeight: 900,
+                                    fontSize: {
+                                        xs: "0.62rem",
+                                        sm: "0.66rem",
+                                    },
+                                    letterSpacing: "0.10em",
+                                    textTransform: "uppercase",
+                                    verticalAlign: "middle",
+                                }}
+                            >
+                                New
+                            </Box>
+                        )}
                     </Typography>
 
                     {/* RIGHT ACTIONS */}
@@ -96,7 +145,7 @@ export default function AdminMessageCard({
                                 onClick={() => onMarkAsAnswered(m.id)}
                                 sx={{
                                     flexShrink: 0,
-                                    minWidth: { xs: 84, sm: 94 },
+                                    minWidth: { xs: 76, sm: 88 },
                                     height: { xs: 30, sm: 32 },
                                     px: 1.8,
                                     borderRadius: 999,
@@ -116,7 +165,7 @@ export default function AdminMessageCard({
                                     },
                                 }}
                             >
-                                Mark answered
+                                Answered
                             </Button>
                         )}
 
@@ -138,26 +187,20 @@ export default function AdminMessageCard({
                                     xs: 20,
                                     sm: 22,
                                 },
-
                                 minWidth: "auto",
-
                                 px: {
                                     xs: 0.4,
                                     sm: 1,
                                 },
-
                                 py: 0,
-
                                 fontSize: {
                                     xs: "0.64rem",
                                     sm: "0.68rem",
                                 },
-
                                 letterSpacing: {
                                     xs: "0.06em",
                                     sm: "0.08em",
                                 },
-
                                 textTransform: "uppercase",
                                 fontWeight: 900,
                                 color: "rgba(0,0,0,0.65)",
@@ -168,7 +211,6 @@ export default function AdminMessageCard({
                                         xs: "2px",
                                         sm: "3px",
                                     },
-
                                     marginTop: "-2px",
                                 },
                             }}
@@ -189,10 +231,8 @@ export default function AdminMessageCard({
                                         xs: "none",
                                         sm: "block",
                                     },
-
                                     fontSize: "0.88rem",
                                     lineHeight: 1.25,
-
                                     whiteSpace: "nowrap",
                                     overflow: "hidden",
                                     textOverflow: "ellipsis",
