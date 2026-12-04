@@ -82,15 +82,12 @@ export default function AdminOrderCard({
     const showMarkSent =
         activeKey === "in_progress" && o.status === "in_progress";
 
-    const showActionButton = showAccept || showMarkSent;
-
     return (
         <Paper
             elevation={0}
             sx={{
                 position: "relative",
                 p: 2,
-                pb: showActionButton ? { xs: 6.2, sm: 6 } : 2,
                 borderRadius: 2,
                 border: "1px solid rgba(230, 81, 0, 0.28)",
                 bgcolor: "#fff4e1",
@@ -99,24 +96,34 @@ export default function AdminOrderCard({
         >
             {/* NEW */}
             {isNewOrder && (
-                <Typography
+                <Box
                     sx={{
                         position: "absolute",
-                        top: -9,
+                        top: -8,
                         left: 16,
-                        px: 0.8,
+                        px: 0.9,
+                        pt: 0.35,
+                        pb: 0.15,
                         bgcolor: "#fff4e1",
-                        color: "#2e7d32",
-                        fontSize: { xs: "0.61rem", sm: "0.66rem" },
-                        fontWeight: 900,
-                        letterSpacing: "0.12em",
-                        textTransform: "uppercase",
-                        lineHeight: 1,
+                        border: "1px solid rgba(230, 81, 0, 0.28)",
+                        borderBottom: "none",
+                        borderRadius: "6px 6px 0 0",
                         zIndex: 2,
                     }}
                 >
-                    New
-                </Typography>
+                    <Typography
+                        sx={{
+                            color: "#2e7d32",
+                            fontSize: { xs: "0.61rem", sm: "0.66rem" },
+                            fontWeight: 900,
+                            letterSpacing: "0.12em",
+                            textTransform: "uppercase",
+                            lineHeight: 1,
+                        }}
+                    >
+                        New
+                    </Typography>
+                </Box>
             )}
 
             <Stack
@@ -342,12 +349,22 @@ export default function AdminOrderCard({
                     </Box>
                 )}
 
-                {/* TOTAL */}
-                <Box sx={{ mt: 1.1, mb: 0.3 }}>
+                {/* TOTAL + ACTION */}
+                <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    gap={1.5}
+                    sx={{
+                        mt: 1.1,
+                        mb: 0.3,
+                    }}
+                >
                     <Typography
                         sx={{
                             fontSize: "0.92rem",
                             color: "#333",
+                            minWidth: 0,
                         }}
                     >
                         <b>
@@ -371,84 +388,78 @@ export default function AdminOrderCard({
                             {" "}• {paymentMethod}
                         </span>
                     </Typography>
-                </Box>
+
+                    {showAccept && (
+                        <Button
+                            variant="contained"
+                            onClick={() =>
+                                onUpdateStatus(o.id, "in_progress")
+                            }
+                            sx={{
+                                flexShrink: 0,
+                                minWidth: { xs: 84, sm: 94 },
+                                height: { xs: 30, sm: 32 },
+                                px: 1.8,
+                                borderRadius: 999,
+                                bgcolor: "#2f63e9",
+                                color: "#ffffff",
+                                fontWeight: 800,
+                                textTransform: "none",
+                                fontSize: {
+                                    xs: "0.72rem",
+                                    sm: "0.78rem",
+                                },
+                                letterSpacing: "0.01em",
+                                boxShadow:
+                                    "0 5px 12px rgba(47,99,233,0.30)",
+
+                                "&:hover": {
+                                    bgcolor: "#2455d8",
+                                    boxShadow:
+                                        "0 7px 15px rgba(47,99,233,0.35)",
+                                },
+                            }}
+                        >
+                            Accept
+                        </Button>
+                    )}
+
+                    {showMarkSent && (
+                        <Button
+                            variant="contained"
+                            onClick={() =>
+                                onUpdateStatus(o.id, "sent")
+                            }
+                            sx={{
+                                flexShrink: 0,
+                                minWidth: { xs: 94, sm: 104 },
+                                height: { xs: 30, sm: 32 },
+                                px: 1.8,
+                                borderRadius: 999,
+                                bgcolor: "#2f63e9",
+                                color: "#ffffff",
+                                fontWeight: 800,
+                                textTransform: "none",
+                                fontSize: {
+                                    xs: "0.70rem",
+                                    sm: "0.76rem",
+                                },
+                                letterSpacing: "0.01em",
+                                boxShadow:
+                                    "0 5px 12px rgba(47,99,233,0.30)",
+
+                                "&:hover": {
+                                    bgcolor: "#2455d8",
+                                    boxShadow:
+                                        "0 7px 15px rgba(47,99,233,0.35)",
+                                },
+                            }}
+                        >
+                            Mark sent
+                        </Button>
+                    )}
+                </Stack>
             </Stack>
-
-            {/* ACCEPT */}
-            {showAccept && (
-                <Button
-                    variant="contained"
-                    onClick={() =>
-                        onUpdateStatus(o.id, "in_progress")
-                    }
-                    sx={{
-                        position: "absolute",
-                        right: { xs: 12, sm: 14 },
-                        bottom: { xs: 11, sm: 12 },
-                        minWidth: { xs: 84, sm: 94 },
-                        height: { xs: 30, sm: 32 },
-                        px: 1.8,
-                        borderRadius: 999,
-                        bgcolor: "#2f63e9",
-                        color: "#ffffff",
-                        fontWeight: 800,
-                        textTransform: "none",
-                        fontSize: {
-                            xs: "0.72rem",
-                            sm: "0.78rem",
-                        },
-                        letterSpacing: "0.01em",
-                        boxShadow:
-                            "0 5px 12px rgba(47,99,233,0.30)",
-
-                        "&:hover": {
-                            bgcolor: "#2455d8",
-                            boxShadow:
-                                "0 7px 15px rgba(47,99,233,0.35)",
-                        },
-                    }}
-                >
-                    Accept
-                </Button>
-            )}
-
-            {/* MARK SENT */}
-            {showMarkSent && (
-                <Button
-                    variant="contained"
-                    onClick={() =>
-                        onUpdateStatus(o.id, "sent")
-                    }
-                    sx={{
-                        position: "absolute",
-                        right: { xs: 12, sm: 14 },
-                        bottom: { xs: 11, sm: 12 },
-                        minWidth: { xs: 94, sm: 104 },
-                        height: { xs: 30, sm: 32 },
-                        px: 1.8,
-                        borderRadius: 999,
-                        bgcolor: "#2f63e9",
-                        color: "#ffffff",
-                        fontWeight: 800,
-                        textTransform: "none",
-                        fontSize: {
-                            xs: "0.70rem",
-                            sm: "0.76rem",
-                        },
-                        letterSpacing: "0.01em",
-                        boxShadow:
-                            "0 5px 12px rgba(47,99,233,0.30)",
-
-                        "&:hover": {
-                            bgcolor: "#2455d8",
-                            boxShadow:
-                                "0 7px 15px rgba(47,99,233,0.35)",
-                        },
-                    }}
-                >
-                    Mark sent
-                </Button>
-            )}
         </Paper>
     );
 }
