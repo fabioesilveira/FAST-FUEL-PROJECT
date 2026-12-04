@@ -6,7 +6,6 @@ import {
     Stack,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-
 import type { Sale } from "../types";
 import {
     safeParseItems,
@@ -17,7 +16,10 @@ import {
 
 type Props = {
     order: Sale;
-    onOpenTimeline: (e: React.MouseEvent<HTMLElement>, orderId: number) => void;
+    onOpenTimeline: (
+        e: React.MouseEvent<HTMLElement>,
+        orderId: number
+    ) => void;
     onConfirmReceived: (order: Sale) => void;
     onNotReceivedYet: () => void;
 };
@@ -42,10 +44,16 @@ export default function GuestOrderCard({
         const rawName = String(
             it?.name ?? it?.product_name ?? it?.title ?? "Item"
         );
+
         return {
             key: `${o.id}-${idx}`,
             name: cleanProductName(rawName),
-            qty: Number(it?.qty ?? it?.quantity ?? it?.quantidade ?? 1),
+            qty: Number(
+                it?.qty ??
+                it?.quantity ??
+                it?.quantidade ??
+                1
+            ),
         };
     });
 
@@ -55,206 +63,201 @@ export default function GuestOrderCard({
     );
 
     const canConfirm =
-        o.status === "sent" && !o.received_confirmed_at;
+        o.status === "sent" &&
+        !o.received_confirmed_at;
+
+    const orderStatus = (() => {
+        if (o.status === "received") {
+            return {
+                label: "New",
+                color: "#2e7d32",
+            };
+        }
+
+        if (o.status === "in_progress") {
+            return {
+                label: "Making",
+                color: "#e65100",
+            };
+        }
+
+        if (o.status === "sent") {
+            return {
+                label: "Sent",
+                color: "#1e5bb8",
+            };
+        }
+
+        return {
+            label: "Delivered",
+            color: "rgba(0,0,0,0.38)",
+        };
+    })();
+
+    const statusLabel = (
+        <Box
+            component="span"
+            sx={{
+                ml: 0.8,
+                color: orderStatus.color,
+                fontWeight: 900,
+                fontSize: {
+                    xs: "0.62rem",
+                    sm: "0.66rem",
+                },
+                letterSpacing: "0.10em",
+                textTransform: "uppercase",
+                verticalAlign: "middle",
+            }}
+        >
+            {orderStatus.label}
+        </Box>
+    );
 
     return (
         <Paper
             elevation={0}
             sx={{
+                position: "relative",
                 p: 2,
                 borderRadius: 2,
                 border: "1px solid rgba(230, 81, 0, 0.28)",
                 bgcolor: "#fff4e1",
+                overflow: "visible",
             }}
         >
-            <Stack sx={{ mt: { xs: 0, sm: -0.2, md: -0.2 } }}>
-                <>
-                    {/* MOBILE */}
-                    <Stack
-                        direction="row"
-                        alignItems="center"
-                        justifyContent="space-between"
-                        gap={1}
-                        sx={{ display: { xs: "flex", sm: "none" } }}
-                    >
-                        <Typography
-                            sx={{
-                                fontSize: 18.5,
-                                fontWeight: 900,
-                                color: "#1e5bb8",
-                                lineHeight: 1.1,
-                                minWidth: 0,
-                            }}
-                        >
-                            Order: {o.order_code}
-                        </Typography>
-
-                        <Stack
-                            direction="row"
-                            alignItems="center"
-                            gap={0.5}
-                            sx={{ flexShrink: 0, transform: "translateY(-3px)" }}
-                        >
-                            <Button
-                                size="small"
-                                onClick={(e) => onOpenTimeline(e, o.id)}
-                                endIcon={<ExpandMoreIcon />}
-                                sx={{
-                                    minHeight: 22,
-                                    px: 0.6,
-                                    py: 0,
-                                    fontSize: "0.64rem",
-                                    letterSpacing: "0.06em",
-                                    textTransform: "uppercase",
-                                    fontWeight: 900,
-                                    color: "rgba(0,0,0,0.65)",
-                                    "& .MuiButton-endIcon": {
-                                        marginLeft: "2px",
-                                        marginTop: "-2px",
-                                    },
-                                }}
-                            >
-                                Timeline
-                            </Button>
-                        </Stack>
-                    </Stack>
-
-                    {/* DESKTOP */}
-                    <Stack
-                        direction="row"
-                        alignItems="center"
-                        justifyContent="space-between"
-                        gap={1}
-                        sx={{ display: { xs: "none", sm: "flex" } }}
-                    >
-                        <Typography
-                            sx={{
-                                fontSize: 19,
-                                fontWeight: 900,
-                                color: "#1e5bb8",
-                                lineHeight: 1.1,
-                            }}
-                        >
-                            Order: {o.order_code}
-                        </Typography>
-
-                        <Stack
-                            direction="row"
-                            alignItems="center"
-                            gap={0.6}
-                            sx={{ transform: "translateY(-3px)" }}
-                        >
-                            <Button
-                                size="small"
-                                onClick={(e) => onOpenTimeline(e, o.id)}
-                                endIcon={<ExpandMoreIcon sx={{ fontSize: 18 }} />}
-                                sx={{
-                                    minHeight: 22,
-                                    px: 1,
-                                    py: 0,
-                                    fontSize: "0.69rem",
-                                    letterSpacing: "0.08em",
-                                    textTransform: "uppercase",
-                                    fontWeight: 900,
-                                    color: "rgba(0,0,0,0.65)",
-                                    "& .MuiButton-endIcon": {
-                                        marginLeft: "3px",
-                                        marginTop: "-2px",
-                                    },
-                                }}
-                            >
-                                Timeline
-                            </Button>
-                        </Stack>
-                    </Stack>
-                </>
-
-                {/* CONFIRM BLOCK */}
-                {canConfirm && (
-                    <Box
+            <Stack
+                sx={{
+                    mt: { xs: 0, sm: -0.2, md: -0.2 },
+                }}
+            >
+                {/* MOBILE */}
+                <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    gap={1}
+                    sx={{
+                        display: {
+                            xs: "flex",
+                            sm: "none",
+                        },
+                    }}
+                >
+                    <Typography
                         sx={{
-                            mt: 1.1,
-                            mb: 0.9,
-                            width: { xs: "100%", sm: "auto" },
-                            maxWidth: { xs: "100%", sm: 370 },
-                            p: { xs: 1.0, sm: 1.6 },
-                            borderRadius: 2,
-                            border: "1px solid rgba(13, 71, 161, 0.22)",
-                            bgcolor: "rgba(255,255,255,0.75)",
+                            fontSize: 18.5,
+                            fontWeight: 900,
+                            color: "#1e5bb8",
+                            lineHeight: 1.1,
+                            minWidth: 0,
                         }}
                     >
-                        <Stack
-                            direction={{ xs: "column", md: "row" }}
-                            alignItems={{ xs: "stretch", md: "center" }}
-                            justifyContent="space-between"
-                            gap={{ xs: 0.8, sm: 1.2 }}
+                        Order: {o.order_code}
+
+                        {statusLabel}
+                    </Typography>
+
+                    <Stack
+                        direction="row"
+                        alignItems="center"
+                        gap={0.5}
+                        sx={{
+                            flexShrink: 0,
+                            transform: "translateY(-3px)",
+                        }}
+                    >
+                        <Button
+                            size="small"
+                            onClick={(e) =>
+                                onOpenTimeline(e, o.id)
+                            }
+                            endIcon={<ExpandMoreIcon />}
+                            sx={{
+                                minHeight: 22,
+                                px: 0.6,
+                                py: 0,
+                                fontSize: "0.64rem",
+                                letterSpacing: "0.06em",
+                                textTransform: "uppercase",
+                                fontWeight: 900,
+                                color: "rgba(0,0,0,0.65)",
+
+                                "& .MuiButton-endIcon": {
+                                    marginLeft: "2px",
+                                    marginTop: "-2px",
+                                },
+                            }}
                         >
-                            <Typography
-                                sx={{
-                                    fontWeight: 900,
-                                    color: "#0d47a1",
-                                    fontSize: { xs: "0.82rem", md: "0.97rem" },
-                                    lineHeight: 1.15,
-                                    textAlign: { xs: "center", md: "left" },
-                                }}
-                            >
-                                Did you receive your order?
-                            </Typography>
+                            Timeline
+                        </Button>
+                    </Stack>
+                </Stack>
 
-                            <Stack
-                                direction="row"
-                                spacing={{ xs: 0.6, sm: 1 }}
-                                justifyContent={{ xs: "center", md: "flex-end" }}
-                                sx={{ flexShrink: 0 }}
-                            >
-                                <Button
-                                    variant="contained"
-                                    size="small"
-                                    onClick={() => onConfirmReceived(o)}
-                                    sx={{
-                                        borderRadius: 2,
-                                        bgcolor: "#1e5bb8",
-                                        color: "#fff",
-                                        fontWeight: 900,
-                                        textTransform: "uppercase",
-                                        letterSpacing: "0.08em",
-                                        fontSize: { xs: "0.60rem", md: "0.7rem" },
-                                        px: { xs: 1.0, md: 1.6 },
-                                        minWidth: { xs: 52, md: 64 },
-                                        height: { xs: 24, md: 28 },
-                                        "&:hover": { bgcolor: "#164a96" },
-                                    }}
-                                >
-                                    Yes
-                                </Button>
+                {/* DESKTOP */}
+                <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    gap={1}
+                    sx={{
+                        display: {
+                            xs: "none",
+                            sm: "flex",
+                        },
+                    }}
+                >
+                    <Typography
+                        sx={{
+                            fontSize: 19,
+                            fontWeight: 900,
+                            color: "#1e5bb8",
+                            lineHeight: 1.1,
+                        }}
+                    >
+                        Order: {o.order_code}
 
-                                <Button
-                                    variant="outlined"
-                                    size="small"
-                                    onClick={onNotReceivedYet}
-                                    sx={{
-                                        borderRadius: 2,
-                                        border: "1.5px solid #0d47a1",
-                                        color: "#0d47a1",
-                                        fontWeight: 900,
-                                        textTransform: "uppercase",
-                                        letterSpacing: "0.08em",
-                                        fontSize: { xs: "0.60rem", md: "0.7rem" },
-                                        px: { xs: 1.0, md: 1.6 },
-                                        minWidth: { xs: 52, md: 64 },
-                                        height: { xs: 24, md: 28 },
-                                        "&:hover": {
-                                            borderColor: "#123b7a",
-                                            color: "#123b7a",
-                                        },
-                                    }}
-                                >
-                                    No
-                                </Button>
-                            </Stack>
-                        </Stack>
-                    </Box>
-                )}
+                        {statusLabel}
+                    </Typography>
+
+                    <Stack
+                        direction="row"
+                        alignItems="center"
+                        gap={0.6}
+                        sx={{
+                            transform: "translateY(-3px)",
+                        }}
+                    >
+                        <Button
+                            size="small"
+                            onClick={(e) =>
+                                onOpenTimeline(e, o.id)
+                            }
+                            endIcon={
+                                <ExpandMoreIcon
+                                    sx={{ fontSize: 18 }}
+                                />
+                            }
+                            sx={{
+                                minHeight: 22,
+                                px: 1,
+                                py: 0,
+                                fontSize: "0.68rem",
+                                letterSpacing: "0.08em",
+                                textTransform: "uppercase",
+                                fontWeight: 900,
+                                color: "rgba(0,0,0,0.65)",
+
+                                "& .MuiButton-endIcon": {
+                                    marginLeft: "3px",
+                                    marginTop: "-2px",
+                                },
+                            }}
+                        >
+                            Timeline
+                        </Button>
+                    </Stack>
+                </Stack>
 
                 {/* CUSTOMER + DELIVERY */}
                 <Box sx={{ mt: 1.1 }}>
@@ -266,17 +269,25 @@ export default function GuestOrderCard({
                             }}
                         >
                             <b>{o.customer_name ?? "Guest"}</b>
-                            {o.customer_email ? ` • ${o.customer_email}` : ""}
+
+                            {o.customer_email
+                                ? ` • ${o.customer_email}`
+                                : ""}
                         </Typography>
 
                         {(() => {
-                            const addr = addressOneLine((o as any).delivery_address);
+                            const addr = addressOneLine(
+                                (o as any).delivery_address
+                            );
 
                             return (
                                 <Box sx={{ mt: 0 }}>
                                     <Typography
                                         sx={{
-                                            display: { xs: "none", sm: "block" },
+                                            display: {
+                                                xs: "none",
+                                                sm: "block",
+                                            },
                                             fontSize: "0.86rem",
                                             lineHeight: 1.25,
                                             color: "#333",
@@ -287,14 +298,22 @@ export default function GuestOrderCard({
                                         title={addr}
                                     >
                                         <b>Delivery:</b>{" "}
-                                        <span style={{ color: "rgba(0,0,0,0.72)" }}>
+
+                                        <span
+                                            style={{
+                                                color: "rgba(0,0,0,0.72)",
+                                            }}
+                                        >
                                             {addr}
                                         </span>
                                     </Typography>
 
                                     <Typography
                                         sx={{
-                                            display: { xs: "block", sm: "none" },
+                                            display: {
+                                                xs: "block",
+                                                sm: "none",
+                                            },
                                             fontSize: "0.86rem",
                                             lineHeight: 1.3,
                                             color: "#333",
@@ -304,7 +323,12 @@ export default function GuestOrderCard({
                                         }}
                                     >
                                         <b>Delivery:</b>{" "}
-                                        <span style={{ color: "rgba(0,0,0,0.72)" }}>
+
+                                        <span
+                                            style={{
+                                                color: "rgba(0,0,0,0.72)",
+                                            }}
+                                        >
                                             {addr}
                                         </span>
                                     </Typography>
@@ -357,9 +381,13 @@ export default function GuestOrderCard({
                             color: "#333",
                         }}
                     >
-                        <Box component="span" sx={{ fontWeight: 900 }}>
+                        <Box
+                            component="span"
+                            sx={{ fontWeight: 900 }}
+                        >
                             Total: ${Number(o.total).toFixed(2)}
                         </Box>
+
                         {Number(o.discount) > 0
                             ? ` (Discount: -$${Number(o.discount).toFixed(2)})`
                             : ""}{" "}
@@ -367,6 +395,113 @@ export default function GuestOrderCard({
                     </Typography>
                 </Box>
             </Stack>
+
+            {/* DELIVERY CONFIRMATION POPUP */}
+            {canConfirm && (
+                <Box
+                    sx={{
+                        position: "absolute",
+                        inset: 0,
+                        zIndex: 5,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        px: 2,
+                        pointerEvents: "none",
+                    }}
+                >
+                    <Paper
+                        elevation={8}
+                        sx={{
+                            width: {
+                                xs: "calc(100% - 32px)",
+                                sm: 330,
+                            },
+                            maxWidth: 330,
+                            px: { xs: 2, sm: 2.4 },
+                            py: { xs: 1.6, sm: 1.8 },
+                            borderRadius: 2.5,
+                            border:
+                                "1px solid rgba(13, 71, 161, 0.16)",
+                            bgcolor: "rgba(255,255,255,0.97)",
+                            boxShadow:
+                                "0 10px 28px rgba(0,0,0,0.18)",
+                            pointerEvents: "auto",
+                        }}
+                    >
+                        <Typography
+                            sx={{
+                                color: "#0d47a1",
+                                fontSize: {
+                                    xs: "0.9rem",
+                                    sm: "0.98rem",
+                                },
+                                fontWeight: 900,
+                                textAlign: "center",
+                                lineHeight: 1.25,
+                            }}
+                        >
+                            Did you receive your order?
+                        </Typography>
+
+                        <Stack
+                            direction="row"
+                            justifyContent="center"
+                            spacing={1}
+                            sx={{ mt: 1.4 }}
+                        >
+                            <Button
+                                variant="outlined"
+                                size="small"
+                                onClick={onNotReceivedYet}
+                                sx={{
+                                    minWidth: 72,
+                                    height: 30,
+                                    px: 1.6,
+                                    borderRadius: 999,
+                                    borderColor: "#1e5bb8",
+                                    color: "#1e5bb8",
+                                    fontSize: "0.7rem",
+                                    fontWeight: 800,
+                                    textTransform: "none",
+
+                                    "&:hover": {
+                                        borderColor: "#164a96",
+                                        color: "#164a96",
+                                    },
+                                }}
+                            >
+                                No
+                            </Button>
+
+                            <Button
+                                variant="contained"
+                                size="small"
+                                onClick={() =>
+                                    onConfirmReceived(o)
+                                }
+                                sx={{
+                                    minWidth: 72,
+                                    height: 30,
+                                    px: 1.6,
+                                    borderRadius: 999,
+                                    bgcolor: "#1e5bb8",
+                                    color: "#ffffff",
+                                    fontSize: "0.7rem",
+                                    fontWeight: 800,
+                                    textTransform: "none",
+
+                                    "&:hover": {
+                                        bgcolor: "#164a96",
+                                    },
+                                }}
+                            >
+                                Yes
+                            </Button>
+                        </Stack>
+                    </Paper>
+                </Box>
+            )}
         </Paper>
     );
 }
