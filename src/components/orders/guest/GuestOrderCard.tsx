@@ -108,7 +108,7 @@ export default function GuestOrderCard({
                 letterSpacing: "0.10em",
                 textTransform: "uppercase",
                 display: "inline-block",
-                transform: "translateY(-4px)",
+                transform: "translateY(-3px)",
             }}
         >
             {orderStatus.label}
@@ -182,7 +182,7 @@ export default function GuestOrderCard({
                                 letterSpacing: "0.06em",
                                 textTransform: "uppercase",
                                 fontWeight: 900,
-                                transform: "translateY(-5px)",
+                                transform: "translateY(-3px)",
                                 color: "rgba(0,0,0,0.65)",
 
                                 "& .MuiButton-endIcon": {
@@ -248,7 +248,7 @@ export default function GuestOrderCard({
                                 letterSpacing: "0.08em",
                                 textTransform: "uppercase",
                                 fontWeight: 900,
-                                transform: "translateY(-5px)",
+                                transform: "translateY(-3px)",
                                 color: "rgba(0,0,0,0.65)",
 
                                 "& .MuiButton-endIcon": {
