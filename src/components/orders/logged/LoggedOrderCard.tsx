@@ -225,7 +225,7 @@ export default function LoggedOrderCard({
                 letterSpacing: "0.10em",
                 textTransform: "uppercase",
                 display: "inline-block",
-                transform: "translateY(-2px)",
+                transform: "translateY(-3px)",
             }}
         >
             {orderStatus.label}
@@ -350,7 +350,7 @@ export default function LoggedOrderCard({
                             minHeight: 22,
                             px: 1,
                             py: 0,
-                            fontSize: "0.69rem",
+                            fontSize: "0.68rem",
                             letterSpacing: "0.08em",
                             textTransform: "uppercase",
                             fontWeight: 900,
@@ -498,7 +498,7 @@ export default function LoggedOrderCard({
                 )}
 
                 {/* TOTAL */}
-                <Box sx={{ mt: 1.1, mb: 0.3 }}>
+                <Box sx={{ mt: 1.1, mb: 0.2 }}>
                     <Typography
                         sx={{
                             fontSize: "0.88rem",
