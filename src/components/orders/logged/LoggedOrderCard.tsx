@@ -498,7 +498,7 @@ export default function LoggedOrderCard({
                 )}
 
                 {/* TOTAL */}
-                <Box sx={{ mt: 1.1, mb: 0.2 }}>
+                <Box sx={{ mt: 1.1, mb: -0.1 }}>
                     <Typography
                         sx={{
                             fontSize: "0.88rem",
