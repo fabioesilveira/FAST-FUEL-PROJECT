@@ -105,7 +105,35 @@ export default function NavbarProducts() {
   };
 
   useEffect(() => {
-    if (localStorage.getItem("idUser")) {
+    const idUser = localStorage.getItem("idUser");
+    const userType = localStorage.getItem("userType");
+
+    setShown(false);
+
+    if (idUser && userType === "admin") {
+      setDropDownChange([
+        {
+          label: "Sign Out",
+          icon: AccountCircleIcon,
+          action: handleClickSignout,
+        },
+        {
+          label: "Track Order",
+          icon: HistoryIcon,
+          path: "/orders",
+        },
+        {
+          label: "Reviews",
+          icon: StarIcon,
+          path: "/reviews",
+        },
+        {
+          label: "Contact Us",
+          icon: EmailIcon,
+          path: "/contact-us",
+        },
+      ]);
+    } else if (idUser) {
       setDropDownChange([
         {
           label: "Sign Out",
@@ -441,14 +469,25 @@ export default function NavbarProducts() {
               variant="contained"
               aria-label="Open cart"
               onClick={() => {
-                const isLogged = Boolean(
-                  localStorage.getItem("idUser")
-                );
+                const idUser = localStorage.getItem("idUser");
+                const userType = localStorage.getItem("userType");
+
+                const isAdmin = userType === "admin";
+
+                const isLogged =
+                  Boolean(idUser) &&
+                  !isAdmin;
 
                 const cartHasItems = badgeQuantity > 0;
 
                 if (!cartHasItems) {
                   navigate("/checkout");
+                  return;
+                }
+
+                if (isAdmin) {
+                  trackEvent("begin_checkout");
+                  navigate("/checkout?guest=1");
                   return;
                 }
 

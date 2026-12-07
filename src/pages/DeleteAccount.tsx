@@ -400,7 +400,7 @@ export default function DeleteAccount() {
                             display: "flex",
                             flexDirection: "column",
                             alignItems: "center",
-                            mt: -4,
+                            mt: -1,
                         }}
                     >
                         <Typography
