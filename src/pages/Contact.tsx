@@ -389,7 +389,7 @@ export default function Contact() {
                                 p: { xs: 2.25, sm: 2.75, md: 3.2 },
                                 height: { xs: "calc(100dvh - 200px)", md: "calc(100vh - 240px)" },
                                 maxHeight: { sm: 580, md: 588 },
-                                mt: { sm: 6.5, md: 5 },
+                                mt: { sm: 6.5, md: 5.5 },
                                 mb: { md: 1 },
                                 boxShadow:
                                     "0 4px 12px rgba(230, 81, 0, 0.18), 0 8px 20px rgba(0,0,0,0.08)",

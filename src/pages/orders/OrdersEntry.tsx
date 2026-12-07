@@ -43,9 +43,12 @@ export default function OrdersPage() {
         return null;
     }, []);
 
-    const isLogged = Number.isFinite(Number(loggedUser?.id)) && Number(loggedUser?.id) > 0;
+    const isLoggedCustomer =
+        loggedUser?.type !== "admin" &&
+        Number.isFinite(Number(loggedUser?.id)) &&
+        Number(loggedUser?.id) > 0;
 
-    if (isLogged) return <OrdersLogged />;
+    if (isLoggedCustomer) return <OrdersLogged />;
 
     return <TrackOrderGuest />;
 }

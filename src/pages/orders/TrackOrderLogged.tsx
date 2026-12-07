@@ -112,7 +112,9 @@ export default function OrdersLogged() {
     }, []);
 
     const isLogged =
-        Number.isFinite(Number(loggedUser?.id)) && Number(loggedUser?.id) > 0;
+        loggedUser?.type !== "admin" &&
+        Number.isFinite(Number(loggedUser?.id)) &&
+        Number(loggedUser?.id) > 0;
 
     const openTsMenu = (e: MouseEvent<HTMLElement>, orderId: number) => {
         setTsAnchorEl(e.currentTarget);
