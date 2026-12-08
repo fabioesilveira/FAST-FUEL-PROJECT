@@ -265,7 +265,11 @@ export default function Checkout() {
 
     const [signInDialogOpen, setSignInDialogOpen] = useState(false);
 
+    const isAdmin =
+        loggedUser?.type === "admin";
+
     const isLogged =
+        !isAdmin &&
         Number.isFinite(Number(loggedUser?.id)) &&
         Number(loggedUser?.id) > 0;
 
@@ -499,6 +503,11 @@ export default function Checkout() {
 
         if (isLogged) {
             await processPayment(loggedUser);
+            return;
+        }
+
+        if (isAdmin) {
+            await processPayment(null);
             return;
         }
 

@@ -76,7 +76,7 @@ export default function SignInDemoTip({
                 PaperProps={{
                     sx: {
                         borderRadius: 3,
-                        bgcolor: "#fffdf8",
+                        bgcolor: "white",
                         overflow: "hidden",
                         boxShadow: "0 16px 44px rgba(0,0,0,0.22)",
                     },
@@ -129,7 +129,7 @@ export default function SignInDemoTip({
                             mt: 2.3,
                             p: 2,
                             borderRadius: 2.2,
-                            bgcolor: "#fff4e8",
+                            bgcolor: "#fffdf8",
                             border: "1px solid rgba(230,81,0,0.22)",
                         }}
                     >

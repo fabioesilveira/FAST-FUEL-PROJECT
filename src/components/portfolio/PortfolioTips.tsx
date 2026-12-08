@@ -62,7 +62,7 @@ export default function PortfolioTips({ isMobile = false }: PortfolioTipsProps) 
                         border: "1px solid rgba(13,71,161,0.18)",
                         boxShadow:
                             "0 16px 40px rgba(0,0,0,0.22), 0 6px 18px rgba(13,71,161,0.10)",
-                        bgcolor: "#fffaf2",
+                        bgcolor: "white",
                         mx: 2,
                     },
                 }}

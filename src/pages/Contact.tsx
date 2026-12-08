@@ -124,6 +124,15 @@ export default function Contact() {
         try {
             const u = JSON.parse(raw);
 
+            if (u?.type === "admin") {
+                setContactForm((prev) => ({
+                    ...prev,
+                    name: "",
+                    email: "",
+                }));
+                return;
+            }
+
             setContactForm((prev) => ({
                 ...prev,
                 name: prev.name || u.userName || u.fullName || "",
