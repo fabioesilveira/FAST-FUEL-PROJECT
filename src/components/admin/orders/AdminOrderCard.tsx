@@ -479,7 +479,7 @@ export default function AdminOrderCard({
                                     color: "#e65100",
                                     fontSize: {
                                         xs: "0.64rem",
-                                        sm: "0.72rem",
+                                        sm: "0.74rem",
                                     },
                                     fontWeight: 800,
                                     letterSpacing: "0.04em",
