@@ -58,7 +58,7 @@ export default function CheckoutContactSection({
                 Contact Info
             </Typography>
 
-            <Stack spacing={1.3}>
+            <Stack spacing={1}>
                 <TextField
                     size="small"
                     label="Full Name*"

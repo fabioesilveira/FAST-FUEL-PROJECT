@@ -60,8 +60,8 @@ export default function HomeMiniCard({
         "1": { width: "50px", height: "43px", marginTop: "1px" },
         "2": { width: "68px", height: "63px",marginTop: "-1px" },
         "3": { width: "57px", height: "46px" },
-        "4": { width: "82px", height: "56px", marginTop: "-2px" },
-        "11": { width: "58px", height: "61px", marginTop: "-2px" },
+        "4": { width: "82px", height: "55px", marginTop: "-2px" },
+        "11": { width: "57px", height: "61px", marginTop: "-2px" },
         "12": { width: "68px", height: "56px" },
         "13": { width: "63px", height: "52px", marginTop: "4px" },
         "14": { width: "55px", height: "50px" },
@@ -74,7 +74,7 @@ export default function HomeMiniCard({
         "15": { width: "100px", height: "68px" },
         "16": { width: "82px", height: "62px", marginTop: "-2px" },
         "17": { width: "56px", height: "79px" },
-        "18": { width: "49px", height: "46px" },
+        "18": { width: "47px", height: "46px" },
     };
 
     const imgKey = normalizeImageKey(image);

@@ -33,7 +33,7 @@ export default function CheckoutStatusHeader() {
         >
             <Box
                 sx={{
-                    height: { xs: 65, md: 72.7 },
+                    height: { xs: 65, md: 77.7 },
                     px: {
                         xs: 2,
                         sm: 2.5,
@@ -50,11 +50,12 @@ export default function CheckoutStatusHeader() {
                     alt=""
                     aria-hidden="true"
                     sx={{
-                        width: { xs: 58, md: 63 },
-                        height: { xs: 58, md: 63 },
+                        width: { xs: 58, md: 72},
+                        height: { xs: 58, md: 72 },
                         objectFit: "contain",
                         opacity: 0.55,
                         pointerEvents: "none",
+                        transform: "scaleX(1.08)",
                         userSelect: "none",
                     }}
                 />

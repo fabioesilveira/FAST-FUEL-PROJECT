@@ -1,21 +1,18 @@
-import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
-import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import { useNavigate } from "react-router-dom";
+
+import FastFuelCheckoutLogo from "../assets/fast-fuel-checkout.png";
 
 import { useAppAlert } from "../hooks/useAppAlert";
 import { useAppContext } from "../context/context";
 
 type CheckoutTitleBarProps = {
-    title: string;
     showExit?: boolean;
 };
 
 export default function CheckoutTitleBar({
-    title,
     showExit = true,
 }: CheckoutTitleBarProps) {
     const navigate = useNavigate();
@@ -49,126 +46,133 @@ export default function CheckoutTitleBar({
             {AlertUI}
             {ConfirmUI}
 
-            <AppBar
-                position="fixed"
-                elevation={0}
+            <Box
                 sx={{
-                    bgcolor: "rgba(255, 248, 238, 0.93)",
-                    color: "#0d47a1",
-                    backdropFilter: "blur(10px)",
-                    borderBottom: "1px solid rgba(13, 71, 161, 0.08)",
-                    boxShadow: "0 2px 8px rgba(13, 71, 161, 0.06)",
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    zIndex: (theme) => theme.zIndex.appBar + 1,
+                    width: "100%",
+                    pt: "env(safe-area-inset-top)",
+                    bgcolor: "#ffffff",
+                    borderBottom:
+                        "1px solid rgba(13,71,161,0.08)",
 
                     "&::before": {
                         content: '""',
                         position: "absolute",
                         left: 0,
                         right: 0,
-                        bottom: "100%",
-                        height: "env(safe-area-inset-top)",
-                        bgcolor: "rgba(255, 248, 238, 0.93)",
+                        top: "-80px",
+                        height: "80px",
+                        bgcolor: "#ffffff",
+                        pointerEvents: "none",
                     },
                 }}
             >
-                <Toolbar
-                    disableGutters
+                <Box
                     sx={{
-                        minHeight: {
-                            xs: 64,
-                            sm: 68,
-                            md: 72,
-                        },
+                        position: "relative",
+                        height: { xs: 65, md: 77.7 },
                         px: {
                             xs: 2,
                             sm: 2.5,
                             md: 3,
                         },
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "flex-start",
                     }}
                 >
-                    <Typography
-                        component="h1"
+                    <Box
+                        component="img"
+                        src={FastFuelCheckoutLogo}
+                        alt=""
+                        aria-hidden="true"
                         sx={{
-                            color: "#0d47a1",
-                            fontWeight: 900,
-                            letterSpacing: "0.11em",
-                            textTransform: "uppercase",
-                            fontSize: {
-                                xs: "1.05rem",
-                                md: "1.2rem",
-                            },
+                            width: { xs: 58, md: 76 },
+                            height: { xs: 58, md: 76 },
+                            objectFit: "contain",
+                            opacity: 0.55,
+                            pointerEvents: "none",
+                            userSelect: "none",
+                            transform: "scaleX(1.08)",
+                            ml: -2.9,
                         }}
-                    >
-                        {title}
-                    </Typography>
+                    />
 
                     {showExit && (
-                        <>
-                            <Box sx={{ flexGrow: 1 }} />
+                        <Button
+                            variant="contained"
+                            onClick={handleExitCheckout}
+                            onPointerUp={(event) =>
+                                (event.currentTarget as HTMLButtonElement).blur()
+                            }
+                            startIcon={<ExitToAppIcon />}
+                            sx={{
+                                position: "absolute",
+                                right: {
+                                    xs: 16,
+                                    sm: 20,
+                                    md: 24,
+                                },
+                                minWidth: "unset",
+                                height: {
+                                    xs: 38,
+                                    sm: 40,
+                                    md: 42,
+                                },
+                                px: {
+                                    xs: 1.4,
+                                    sm: 1.7,
+                                    md: 2,
+                                },
+                                mr: -1,
+                                borderRadius: 2,
+                                bgcolor: "#e65100",
+                                color: "#ffe0c7",
+                                fontWeight: 800,
+                                fontSize: {
+                                    xs: "0.72rem",
+                                    md: "0.82rem",
+                                },
+                                letterSpacing: "0.06em",
+                                textTransform: "uppercase",
+                                WebkitTapHighlightColor: "transparent",
 
-                            <Button
-                                variant="contained"
-                                onClick={handleExitCheckout}
-                                onPointerUp={(event) =>
-                                    (event.currentTarget as HTMLButtonElement).blur()
-                                }
-                                startIcon={<ExitToAppIcon />}
-                                sx={{
-                                    minWidth: "unset",
-                                    height: {
-                                        xs: 38,
-                                        sm: 40,
-                                        md: 42,
-                                    },
-                                    px: {
-                                        xs: 1.4,
-                                        sm: 1.7,
-                                        md: 2,
-                                    },
-                                    borderRadius: 2,
-                                    bgcolor: "#e65100",
-                                    color: "#ffe0c7",
-                                    fontWeight: 800,
-                                    fontSize: {
-                                        xs: "0.72rem",
-                                        md: "0.82rem",
-                                    },
-                                    letterSpacing: "0.06em",
-                                    textTransform: "uppercase",
-                                    WebkitTapHighlightColor: "transparent",
-
-                                    "& .MuiButton-startIcon": {
-                                        mr: {
-                                            xs: "3px",
-                                            md: "5px",
-                                        },
-
-                                        "& svg": {
-                                            fontSize: {
-                                                xs: 18,
-                                                md: 20,
-                                            },
-                                        },
+                                "& .MuiButton-startIcon": {
+                                    mr: {
+                                        xs: "3px",
+                                        md: "5px",
                                     },
 
-                                    "@media (hover: hover) and (pointer: fine)": {
-                                        "&:hover": {
-                                            bgcolor: "#b33f00",
+                                    "& svg": {
+                                        fontSize: {
+                                            xs: 18,
+                                            md: 20,
                                         },
                                     },
+                                },
 
-                                    "@media (hover: none) and (pointer: coarse)": {
-                                        "&:focus, &:focus-visible, &.Mui-focusVisible": {
-                                            bgcolor: "#e65100",
-                                        },
+                                "@media (hover: hover) and (pointer: fine)": {
+                                    "&:hover": {
+                                        bgcolor: "#b33f00",
                                     },
-                                }}
-                            >
-                                Exit
-                            </Button>
-                        </>
+                                },
+
+                                "@media (hover: none) and (pointer: coarse)": {
+                                    "&:focus, &:focus-visible, &.Mui-focusVisible": {
+                                        bgcolor: "#e65100",
+                                    },
+                                },
+                            }}
+                        >
+                            Exit
+                        </Button>
                     )}
-                </Toolbar>
-            </AppBar>
+                </Box>
+            </Box>
         </>
     );
 }

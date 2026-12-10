@@ -823,10 +823,7 @@ export default function Checkout() {
             />
 
             {screen === "form" ? (
-                <CheckoutTitleBar
-                    title="Checkout"
-                    showExit
-                />
+                <CheckoutTitleBar showExit />
             ) : (
                 <CheckoutStatusHeader />
             )}
@@ -946,12 +943,12 @@ export default function Checkout() {
                             },
                             maxHeight:
                                 screen === "processing" || screen === "confirmed"
-                                    ? 749.2
-                                    : 750,
+                                    ? 756.2
+                                    : 758.2,
                             overflow: "hidden",
                             display: "flex",
                             flexDirection: "column",
-                            mt: { sm: 1, md: 1 },
+                            mt: { sm: 0, md: 0 },
                             mb: { md: 1 },
                             minHeight: 0,
                         }}
@@ -1073,7 +1070,7 @@ export default function Checkout() {
 
                                             backgroundColor:
                                                 checkoutBarFloating
-                                                    ? "#ebf2fb"
+                                                    ? "#e2ecf8"
                                                     : "#ffffff",
 
                                             boxShadow:
@@ -1181,7 +1178,7 @@ export default function Checkout() {
                             },
                             position: "absolute",
                             left: "50%",
-                            bottom: 25,
+                            bottom: 26.4,
                             transform: "translateX(-50%)",
                             zIndex: 1,
                             pointerEvents: "none",

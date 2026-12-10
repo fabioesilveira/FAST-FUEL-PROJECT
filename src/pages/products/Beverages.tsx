@@ -150,7 +150,7 @@ export default function Beverages() {
           }}
         >
 
-          <Container fixed sx={{ pb: { xs: 1, sm: 1.5 } }}>
+          <Container fixed sx={{ pb: { xs: 1, sm: 1.95 } }}>
             <ProductsGrid
               data={data}
               order={order}
