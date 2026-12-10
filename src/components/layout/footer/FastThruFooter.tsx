@@ -13,9 +13,9 @@ export default function FastThruFooter() {
 
                     position: "fixed",
                     right: 355,
-                    bottom: 31.5,
+                    bottom: 31,
 
-                    fontSize: "0.79rem",
+                    fontSize: "0.84rem",
                     fontWeight: 700,
                     letterSpacing: "0.05em",
 

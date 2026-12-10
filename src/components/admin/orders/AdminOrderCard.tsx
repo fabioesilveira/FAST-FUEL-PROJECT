@@ -485,7 +485,7 @@ export default function AdminOrderCard({
                                     letterSpacing: "0.04em",
                                     textAlign: "right",
                                     whiteSpace: "nowrap",
-                                    transform: "translate(-5px, -1px)",
+                                    transform: "translate(-5px, -0.1px)",
                                 }}
                             >
                                 Awaiting delivery confirmation
