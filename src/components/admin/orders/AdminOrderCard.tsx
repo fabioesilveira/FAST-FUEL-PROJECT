@@ -286,9 +286,9 @@ export default function AdminOrderCard({
                                         component="span"
                                         sx={{
                                             ml: 0.8,
-                                            color: "rgba(0,0,0,0.35)",
+                                            color: "rgba(0,0,0,0.40)",
                                             fontWeight: 800,
-                                            fontSize: "0.72rem",
+                                            fontSize: "0.84rem",
                                             verticalAlign: "middle",
                                         }}
                                     >
