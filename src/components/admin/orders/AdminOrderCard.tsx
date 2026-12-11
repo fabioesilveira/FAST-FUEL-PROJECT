@@ -285,7 +285,7 @@ export default function AdminOrderCard({
                                     <Box
                                         component="span"
                                         sx={{
-                                            ml: 0.8,
+                                            ml: 0.6,
                                             color: "rgba(0,0,0,0.40)",
                                             fontWeight: 800,
                                             fontSize: "0.84rem",
@@ -298,7 +298,7 @@ export default function AdminOrderCard({
                                     <Box
                                         component="span"
                                         sx={{
-                                            ml: 0.8,
+                                            ml: 0.6,
                                             color: "#f06612",
                                             fontWeight: 800,
                                             fontSize: {

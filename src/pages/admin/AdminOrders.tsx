@@ -328,7 +328,7 @@ export default function AdminOrders() {
                                                 width: 115,
                                                 height: 40,
                                                 flexShrink: 0,
-                                                borderRadius: 1.3,
+                                                borderRadius: "8px",
                                                 textTransform: "none",
                                                 fontWeight: 800,
                                                 bgcolor: "#1e5bb8",
@@ -661,7 +661,7 @@ export default function AdminOrders() {
                                             sx={{
                                                 width: 125,
                                                 height: 40,
-                                                borderRadius: 1.3,
+                                                borderRadius: "8px",
                                                 textTransform: "none",
                                                 fontWeight: 700,
                                                 borderColor: "#1e5bb8",
@@ -684,7 +684,7 @@ export default function AdminOrders() {
                                             sx={{
                                                 width: 125,
                                                 height: 40,
-                                                borderRadius: 1.3,
+                                                borderRadius: "8px",
                                                 textTransform: "none",
                                                 fontWeight: 800,
                                                 bgcolor: "#1e5bb8",
