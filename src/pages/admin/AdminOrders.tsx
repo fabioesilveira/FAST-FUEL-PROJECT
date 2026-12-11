@@ -283,19 +283,7 @@ export default function AdminOrders() {
                         </Tabs>
 
                         <Box sx={{ mt: 1.5 }}>
-                            <Stack direction="column" spacing={1.2}>
-                                <TextField
-                                    size="small"
-                                    label="Filter by Order Code"
-                                    value={orderCodeFilter}
-                                    onChange={(e) =>
-                                        setOrderCodeFilter(e.target.value.replace(/\D/g, ""))
-                                    }
-                                    inputProps={{ maxLength: 6, inputMode: "numeric" }}
-                                    sx={tfBlueLabelSx}
-                                    fullWidth
-                                />
-
+                            <Stack spacing={1.2}>
                                 <TextField
                                     size="small"
                                     label="Filter by email"
@@ -304,6 +292,64 @@ export default function AdminOrders() {
                                     sx={tfBlueLabelSx}
                                     fullWidth
                                 />
+
+                                <Stack
+                                    direction="row"
+                                    spacing={1}
+                                    alignItems="center"
+                                >
+                                    <TextField
+                                        size="small"
+                                        label="Filter by Order Code"
+                                        value={orderCodeFilter}
+                                        onChange={(e) =>
+                                            setOrderCodeFilter(
+                                                e.target.value.replace(/\D/g, "")
+                                            )
+                                        }
+                                        inputProps={{
+                                            maxLength: 6,
+                                            inputMode: "numeric",
+                                        }}
+                                        sx={[
+                                            tfBlueLabelSx,
+                                            {
+                                                flex: 1,
+                                            },
+                                        ]}
+                                    />
+
+                                    {activeKey !== "completed" && (
+                                        <Button
+                                            variant="contained"
+                                            onClick={handleBulkUpdateStatus}
+                                            disabled={selectedOrderIds.length === 0}
+                                            sx={{
+                                                width: 115,
+                                                height: 40,
+                                                flexShrink: 0,
+                                                borderRadius: 2,
+                                                textTransform: "none",
+                                                fontWeight: 800,
+                                                bgcolor: "#1e5bb8",
+
+                                                "&:hover": {
+                                                    bgcolor: "#164a96",
+                                                },
+                                            }}
+                                        >
+                                            {activeKey === "received"
+                                                ? `Accept${selectedOrderIds.length
+                                                    ? ` (${selectedOrderIds.length})`
+                                                    : ""
+                                                }`
+                                                : `Sent${selectedOrderIds.length
+                                                    ? ` (${selectedOrderIds.length})`
+                                                    : ""
+                                                }`}
+                                        </Button>
+                                    )}
+                                </Stack>
                             </Stack>
                         </Box>
 
@@ -615,15 +661,15 @@ export default function AdminOrders() {
                                             sx={{
                                                 width: 125,
                                                 height: 40,
-                                                borderRadius: 1,
+                                                borderRadius: 1.4,
                                                 textTransform: "none",
                                                 fontWeight: 700,
                                                 borderColor: "#1e5bb8",
                                                 color: "#1e5bb8",
-                                                bgcolor: "rgba(30, 91, 184, 0.08)",
+                                                bgcolor: "rgba(30, 91, 184, 0.10)",
 
                                                 "&:hover": {
-                                                    bgcolor: "rgba(30, 91, 184, 0.14)",
+                                                    bgcolor: "rgba(30, 91, 184, 0.18)",
                                                     borderColor: "#1e5bb8",
                                                 },
                                             }}
@@ -638,7 +684,7 @@ export default function AdminOrders() {
                                             sx={{
                                                 width: 125,
                                                 height: 40,
-                                                borderRadius: 1.2,
+                                                borderRadius: 1.4,
                                                 textTransform: "none",
                                                 fontWeight: 800,
                                                 bgcolor: "#1e5bb8",

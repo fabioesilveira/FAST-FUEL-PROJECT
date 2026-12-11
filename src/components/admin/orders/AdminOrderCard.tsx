@@ -131,87 +131,72 @@ export default function AdminOrderCard({
                 >
                     <Stack
                         direction="row"
-                        alignItems="center"
+                        alignItems="flex-start"
                         justifyContent="space-between"
                         gap={1}
                     >
-                        <Typography
+                        <Stack
                             sx={{
-                                fontSize: 18.5,
-                                fontWeight: 900,
-                                color: "#1e5bb8",
-                                lineHeight: 1.1,
                                 minWidth: 0,
                                 flex: 1,
                             }}
                         >
-                            Order: {o.order_code}
-
-                            <Box
-                                component="span"
+                            <Typography
                                 sx={{
-                                    color: "rgba(0,0,0,0.40)",
-                                    fontWeight: 800,
-                                    fontSize: "0.78rem",
+                                    fontSize: 18.5,
+                                    fontWeight: 900,
+                                    color: "#1e5bb8",
+                                    lineHeight: 1.1,
                                 }}
                             >
-                                {" "}• #{o.id}
-                            </Box>
+                                Order: {o.order_code}
 
-                            {activeKey === "in_progress" &&
-                                o.status === "sent" && (
-                                    <>
-                                        <Box
-                                            component="span"
-                                            sx={{
-                                                ml: 0.8,
-                                                color: "rgba(0,0,0,0.35)",
-                                                fontWeight: 800,
-                                                fontSize: "0.72rem",
-                                                verticalAlign: "middle",
-                                            }}
-                                        >
-                                            •
-                                        </Box>
-
-                                        <Box
-                                            component="span"
-                                            sx={{
-                                                ml: 0.8,
-                                                color: "#f06612",
-                                                fontWeight: 800,
-                                                fontSize: {
-                                                    xs: "0.58rem",
-                                                    sm: "0.66rem",
-                                                },
-                                                letterSpacing: "0.06em",
-                                                textTransform: "uppercase",
-                                                verticalAlign: "middle",
-                                                whiteSpace: "nowrap",
-                                            }}
-                                        >
-                                            Awaiting delivery confirmation
-                                        </Box>
-                                    </>
-                                )}
-
-                            {isNewOrder && (
                                 <Box
                                     component="span"
                                     sx={{
-                                        ml: 0.8,
-                                        color: "#2e7d32",
-                                        fontWeight: 900,
-                                        fontSize: "0.62rem",
-                                        letterSpacing: "0.10em",
-                                        textTransform: "uppercase",
-                                        verticalAlign: "middle",
+                                        color: "rgba(0,0,0,0.40)",
+                                        fontWeight: 800,
+                                        fontSize: "0.78rem",
                                     }}
                                 >
-                                    New
+                                    {" "}• #{o.id}
                                 </Box>
-                            )}
-                        </Typography>
+
+                                {isNewOrder && (
+                                    <Box
+                                        component="span"
+                                        sx={{
+                                            ml: 0.8,
+                                            color: "#2e7d32",
+                                            fontWeight: 900,
+                                            fontSize: "0.62rem",
+                                            letterSpacing: "0.10em",
+                                            textTransform: "uppercase",
+                                            verticalAlign: "middle",
+                                        }}
+                                    >
+                                        New
+                                    </Box>
+                                )}
+                            </Typography>
+
+                            {activeKey === "in_progress" &&
+                                o.status === "sent" && (
+                                    <Typography
+                                        sx={{
+                                            mt: 0.45,
+                                            color: "#f06612",
+                                            fontWeight: 800,
+                                            fontSize: "0.58rem",
+                                            letterSpacing: "0.06em",
+                                            textTransform: "uppercase",
+                                            lineHeight: 1.2,
+                                        }}
+                                    >
+                                        Awaiting delivery confirmation
+                                    </Typography>
+                                )}
+                        </Stack>
 
                         <Stack
                             direction="row"
