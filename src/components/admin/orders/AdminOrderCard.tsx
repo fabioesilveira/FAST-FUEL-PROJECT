@@ -478,7 +478,7 @@ export default function AdminOrderCard({
                                     flexShrink: 0,
                                     color: "#e65100",
                                     fontSize: {
-                                        xs: "0.64rem",
+                                        xs: "0.66rem",
                                         sm: "0.74rem",
                                     },
                                     fontWeight: 800,

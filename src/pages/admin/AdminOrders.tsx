@@ -68,6 +68,7 @@ export default function AdminOrders() {
 
     const [items, setItems] = useState<Sale[]>([]);
     const [loading, setLoading] = useState(false);
+    const [selectedOrderIds, setSelectedOrderIds] = useState<number[]>([]);
 
     const [tsAnchorEl, setTsAnchorEl] = useState<null | HTMLElement>(null);
     const [tsOrderId, setTsOrderId] = useState<number | null>(null);
@@ -160,6 +161,24 @@ export default function AdminOrders() {
         }
     }
 
+    const selectableItems =
+        activeKey === "in_progress"
+            ? paginatedItems.filter((o) => o.status === "in_progress")
+            : paginatedItems;
+
+    const allSelected =
+        selectableItems.length > 0 &&
+        selectableItems.every((o) => selectedOrderIds.includes(o.id));
+
+    function handleSelectAll() {
+        if (allSelected) {
+            setSelectedOrderIds([]);
+            return;
+        }
+
+        setSelectedOrderIds(selectableItems.map((o) => o.id));
+    }
+
 
     useEffect(() => {
         fetchOrders();
@@ -191,6 +210,9 @@ export default function AdminOrders() {
         setPage(1);
     }, [activeKey, debouncedOrderCode, debouncedEmail]);
 
+    useEffect(() => {
+        setSelectedOrderIds([]);
+    }, [activeKey, debouncedOrderCode, debouncedEmail, page]);
 
     async function updateStatus(id: number, status: "in_progress" | "sent") {
         try {
@@ -558,6 +580,52 @@ export default function AdminOrders() {
                                         sx={[tfBlueLabelSx, { width: { xs: "100%", sm: 240 } }]}
                                     />
                                 </Stack>
+
+                                {activeKey !== "completed" && (
+                                    <Stack
+                                        direction="row"
+                                        spacing={1}
+                                        alignItems="center"
+                                        justifyContent="flex-end"
+                                    >
+                                        <Button
+                                            variant="outlined"
+                                            onClick={handleSelectAll}
+                                            disabled={selectableItems.length === 0}
+                                            sx={{
+                                                height: 40,
+                                                borderRadius: 2,
+                                                textTransform: "none",
+                                                fontWeight: 700,
+                                                borderColor: "#1e5bb8",
+                                                color: "#1e5bb8",
+                                            }}
+                                        >
+                                            {allSelected ? "Clear all" : "Select all"}
+                                        </Button>
+
+                                        <Button
+                                            variant="contained"
+                                            disabled={selectedOrderIds.length === 0}
+                                            sx={{
+                                                height: 40,
+                                                minWidth: 100,
+                                                borderRadius: 2,
+                                                textTransform: "none",
+                                                fontWeight: 800,
+                                                bgcolor: "#1e5bb8",
+                                                "&:hover": {
+                                                    bgcolor: "#164a96",
+                                                },
+                                            }}
+                                        >
+                                            {activeKey === "received"
+                                                ? `Accept${selectedOrderIds.length ? ` (${selectedOrderIds.length})` : ""}`
+                                                : `Sent${selectedOrderIds.length ? ` (${selectedOrderIds.length})` : ""}`}
+                                        </Button>
+                                    </Stack>
+                                )}
+
                             </Stack>
 
                             <Divider />
