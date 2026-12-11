@@ -3,6 +3,7 @@ import {
     Box,
     Button,
     Paper,
+    Checkbox,
     Stack,
     Typography,
 } from "@mui/material";
@@ -42,22 +43,21 @@ type Props = {
     order: Sale;
     activeKey: "received" | "in_progress" | "completed";
 
+    selected: boolean;
+    onToggleSelected: (id: number) => void;
+
     onOpenTimeline: (
         e: React.MouseEvent<HTMLElement>,
         orderId: number
-    ) => void;
-
-    onUpdateStatus: (
-        id: number,
-        status: "in_progress" | "sent"
     ) => void;
 };
 
 export default function AdminOrderCard({
     order: o,
     activeKey,
+    selected,
+    onToggleSelected,
     onOpenTimeline,
-    onUpdateStatus,
 }: Props) {
     const snap = safeParseJson(o.items_snapshot) as SnapshotItem[];
     const addrLines = addressToLines(o.delivery_address);
@@ -73,11 +73,9 @@ export default function AdminOrderCard({
         qty: Number(it?.qty ?? 1),
     }));
 
-    const showAccept =
-        activeKey === "received" && o.status === "received";
-
-    const showMarkSent =
-        activeKey === "in_progress" && o.status === "in_progress";
+    const isSelectable =
+        (activeKey === "received" && o.status === "received") ||
+        (activeKey === "in_progress" && o.status === "in_progress");
 
     const [isNewOrder, setIsNewOrder] = useState(false);
 
@@ -178,31 +176,54 @@ export default function AdminOrderCard({
                             )}
                         </Typography>
 
-                        <Button
-                            size="small"
-                            onClick={(e) =>
-                                onOpenTimeline(e, o.id)
-                            }
-                            endIcon={<ExpandMoreIcon />}
-                            sx={{
-                                minHeight: 22,
-                                px: 0.6,
-                                py: 0,
-                                fontSize: "0.64rem",
-                                letterSpacing: "0.06em",
-                                textTransform: "uppercase",
-                                fontWeight: 900,
-                                transform: "translateY(-5px)",
-                                color: "rgba(0,0,0,0.65)",
-
-                                "& .MuiButton-endIcon": {
-                                    marginLeft: "2px",
-                                    marginTop: "-2px",
-                                },
-                            }}
+                        <Stack
+                            direction="row"
+                            alignItems="center"
+                            gap={0.3}
                         >
-                            Timeline
-                        </Button>
+                            <Button
+                                size="small"
+                                onClick={(e) =>
+                                    onOpenTimeline(e, o.id)
+                                }
+                                endIcon={<ExpandMoreIcon />}
+                                sx={{
+                                    minHeight: 22,
+                                    px: 0.6,
+                                    py: 0,
+                                    fontSize: "0.64rem",
+                                    letterSpacing: "0.06em",
+                                    textTransform: "uppercase",
+                                    fontWeight: 900,
+                                    transform: "translateY(-5px)",
+                                    color: "rgba(0,0,0,0.65)",
+
+                                    "& .MuiButton-endIcon": {
+                                        marginLeft: "2px",
+                                        marginTop: "-2px",
+                                    },
+                                }}
+                            >
+                                Timeline
+                            </Button>
+
+                            {isSelectable && (
+                                <Checkbox
+                                    checked={selected}
+                                    onChange={() => onToggleSelected(o.id)}
+                                    size="small"
+                                    sx={{
+                                        p: 0.2,
+                                        color: "#1e5bb8",
+                                        transform: "translateY(-5px)",
+
+                                        "&.Mui-checked": {
+                                            color: "#1e5bb8",
+                                        },
+                                    }}
+                                />
+                            )}
+                        </Stack>
                     </Stack>
                 </Stack>
 
@@ -259,7 +280,6 @@ export default function AdminOrderCard({
                         alignItems="center"
                         gap={0.6}
                     >
-
                         <Button
                             size="small"
                             onClick={(e) =>
@@ -289,6 +309,23 @@ export default function AdminOrderCard({
                         >
                             Timeline
                         </Button>
+
+                        {isSelectable && (
+                            <Checkbox
+                                checked={selected}
+                                onChange={() => onToggleSelected(o.id)}
+                                size="small"
+                                sx={{
+                                    p: 0.3,
+                                    color: "#1e5bb8",
+                                    transform: "translateY(-6px)",
+
+                                    "&.Mui-checked": {
+                                        color: "#1e5bb8",
+                                    },
+                                }}
+                            />
+                        )}
                     </Stack>
                 </Stack>
 
@@ -406,70 +443,6 @@ export default function AdminOrderCard({
                             {" "}• {paymentMethod}
                         </span>
                     </Typography>
-
-                    {showAccept && (
-                        <Button
-                            variant="contained"
-                            onClick={() =>
-                                onUpdateStatus(o.id, "in_progress")
-                            }
-                            sx={{
-                                flexShrink: 0,
-                                minWidth: { xs: 84, sm: 94 },
-                                height: { xs: 30, sm: 32 },
-                                px: 1.8,
-                                borderRadius: 999,
-                                bgcolor: "#1e5bb8",
-                                color: "#ffffff",
-                                fontWeight: 800,
-                                transform: "translateY(-3px)",
-                                textTransform: "none",
-                                fontSize: {
-                                    xs: "0.72rem",
-                                    sm: "0.78rem",
-                                },
-                                letterSpacing: "0.01em",
-
-                                "&:hover": {
-                                    bgcolor: "#164a96",
-                                },
-                            }}
-                        >
-                            Accept
-                        </Button>
-                    )}
-
-                    {showMarkSent && (
-                        <Button
-                            variant="contained"
-                            onClick={() =>
-                                onUpdateStatus(o.id, "sent")
-                            }
-                            sx={{
-                                flexShrink: 0,
-                                minWidth: { xs: 94, sm: 104 },
-                                height: { xs: 30, sm: 32 },
-                                px: 1.8,
-                                borderRadius: 999,
-                                bgcolor: "#1e5bb8",
-                                color: "#ffffff",
-                                transform: "translateY(-3px)",
-                                fontWeight: 800,
-                                textTransform: "none",
-                                fontSize: {
-                                    xs: "0.70rem",
-                                    sm: "0.76rem",
-                                },
-                                letterSpacing: "0.01em",
-
-                                "&:hover": {
-                                    bgcolor: "#164a96",
-                                },
-                            }}
-                        >
-                            Sent
-                        </Button>
-                    )}
 
                     {activeKey === "in_progress" &&
                         o.status === "sent" && (

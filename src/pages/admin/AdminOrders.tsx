@@ -179,6 +179,14 @@ export default function AdminOrders() {
         setSelectedOrderIds(selectableItems.map((o) => o.id));
     }
 
+    function handleToggleSelected(id: number) {
+        setSelectedOrderIds((prev) =>
+            prev.includes(id)
+                ? prev.filter((orderId) => orderId !== id)
+                : [...prev, id]
+        );
+    }
+
 
     useEffect(() => {
         fetchOrders();
@@ -214,9 +222,20 @@ export default function AdminOrders() {
         setSelectedOrderIds([]);
     }, [activeKey, debouncedOrderCode, debouncedEmail, page]);
 
-    async function updateStatus(id: number, status: "in_progress" | "sent") {
+    async function handleBulkUpdateStatus() {
+        const status =
+            activeKey === "received"
+                ? "in_progress"
+                : "sent";
+
         try {
-            await api.patch(`${API}/${id}/status`, { status });
+            await Promise.all(
+                selectedOrderIds.map((id) =>
+                    api.patch(`${API}/${id}/status`, { status })
+                )
+            );
+
+            setSelectedOrderIds([]);
             await fetchOrders();
         } catch (e) {
             console.error(e);
@@ -332,8 +351,9 @@ export default function AdminOrders() {
                                         key={o.id}
                                         order={o}
                                         activeKey={activeKey}
+                                        selected={selectedOrderIds.includes(o.id)}
+                                        onToggleSelected={handleToggleSelected}
                                         onOpenTimeline={openTsMenu}
-                                        onUpdateStatus={updateStatus}
                                     />
                                 ))}
 
@@ -606,6 +626,7 @@ export default function AdminOrders() {
 
                                         <Button
                                             variant="contained"
+                                            onClick={handleBulkUpdateStatus}
                                             disabled={selectedOrderIds.length === 0}
                                             sx={{
                                                 height: 40,
@@ -668,8 +689,9 @@ export default function AdminOrders() {
                                                 key={o.id}
                                                 order={o}
                                                 activeKey={activeKey}
+                                                selected={selectedOrderIds.includes(o.id)}
+                                                onToggleSelected={handleToggleSelected}
                                                 onOpenTimeline={openTsMenu}
-                                                onUpdateStatus={updateStatus}
                                             />
                                         ))}
 
