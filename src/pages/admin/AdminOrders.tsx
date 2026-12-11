@@ -638,7 +638,7 @@ export default function AdminOrders() {
                                             sx={{
                                                 width: 125,
                                                 height: 40,
-                                                borderRadius: 1,
+                                                borderRadius: 1.2,
                                                 textTransform: "none",
                                                 fontWeight: 800,
                                                 bgcolor: "#1e5bb8",

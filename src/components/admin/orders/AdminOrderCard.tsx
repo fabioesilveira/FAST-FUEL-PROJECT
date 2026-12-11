@@ -481,7 +481,7 @@ export default function AdminOrderCard({
                     gap={1.5}
                     sx={{
                         mt: 1.1,
-                        mb: 0.1,
+                        mb: -0.1,
                     }}
                 >
                     <Typography
