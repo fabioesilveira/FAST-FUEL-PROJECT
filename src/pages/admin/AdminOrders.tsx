@@ -589,7 +589,7 @@ export default function AdminOrders() {
                                         value={orderCodeFilter}
                                         onChange={(e) => setOrderCodeFilter(e.target.value.replace(/\D/g, ""))}
                                         inputProps={{ maxLength: 6, inputMode: "numeric" }}
-                                        sx={[tfBlueLabelSx, { width: { xs: "100%", sm: 240 } }]}
+                                        sx={[tfBlueLabelSx, { width: { xs: "100%", sm: 260 } }]}
                                     />
 
                                     <TextField
@@ -597,7 +597,7 @@ export default function AdminOrders() {
                                         label="Filter by email"
                                         value={emailFilter}
                                         onChange={(e) => setEmailFilter(e.target.value)}
-                                        sx={[tfBlueLabelSx, { width: { xs: "100%", sm: 240 } }]}
+                                        sx={[tfBlueLabelSx, { width: { xs: "100%", sm: 260 } }]}
                                     />
                                 </Stack>
 
@@ -613,12 +613,19 @@ export default function AdminOrders() {
                                             onClick={handleSelectAll}
                                             disabled={selectableItems.length === 0}
                                             sx={{
-                                                height: 40,
-                                                borderRadius: 2,
+                                                width: 125,
+                                                height: 42,
+                                                borderRadius: 1,
                                                 textTransform: "none",
                                                 fontWeight: 700,
                                                 borderColor: "#1e5bb8",
                                                 color: "#1e5bb8",
+                                                bgcolor: "rgba(30, 91, 184, 0.08)",
+
+                                                "&:hover": {
+                                                    bgcolor: "rgba(30, 91, 184, 0.14)",
+                                                    borderColor: "#1e5bb8",
+                                                },
                                             }}
                                         >
                                             {allSelected ? "Clear all" : "Select all"}
@@ -629,9 +636,9 @@ export default function AdminOrders() {
                                             onClick={handleBulkUpdateStatus}
                                             disabled={selectedOrderIds.length === 0}
                                             sx={{
-                                                height: 40,
-                                                minWidth: 100,
-                                                borderRadius: 2,
+                                                width: 125,
+                                                height: 42,
+                                                borderRadius: 1,
                                                 textTransform: "none",
                                                 fontWeight: 800,
                                                 bgcolor: "#1e5bb8",

@@ -158,6 +158,28 @@ export default function AdminOrderCard({
                                 {" "}• #{o.id}
                             </Box>
 
+                            {activeKey === "in_progress" &&
+                                o.status === "sent" && (
+                                    <Box
+                                        component="span"
+                                        sx={{
+                                            ml: 0.8,
+                                            color: "#e65100",
+                                            fontWeight: 800,
+                                            fontSize: {
+                                                xs: "0.58rem",
+                                                sm: "0.66rem",
+                                            },
+                                            letterSpacing: "0.06em",
+                                            textTransform: "uppercase",
+                                            verticalAlign: "middle",
+                                            whiteSpace: "nowrap",
+                                        }}
+                                    >
+                                        Awaiting delivery confirmation
+                                    </Box>
+                                )}
+
                             {isNewOrder && (
                                 <Box
                                     component="span"
@@ -256,6 +278,28 @@ export default function AdminOrderCard({
                         >
                             {" "}• #{o.id}
                         </Box>
+
+                        {activeKey === "in_progress" &&
+                            o.status === "sent" && (
+                                <Box
+                                    component="span"
+                                    sx={{
+                                        ml: 0.8,
+                                        color: "#e65100",
+                                        fontWeight: 800,
+                                        fontSize: {
+                                            xs: "0.58rem",
+                                            sm: "0.66rem",
+                                        },
+                                        letterSpacing: "0.06em",
+                                        textTransform: "uppercase",
+                                        verticalAlign: "middle",
+                                        whiteSpace: "nowrap",
+                                    }}
+                                >
+                                    Awaiting delivery confirmation
+                                </Box>
+                            )}
 
                         {isNewOrder && (
                             <Box
@@ -407,12 +451,7 @@ export default function AdminOrderCard({
                     gap={1.5}
                     sx={{
                         mt: 1.1,
-                        mb:
-                            activeKey === "in_progress" && o.status === "sent"
-                                ? 0.1
-                                : activeKey === "completed"
-                                    ? 0.15
-                                    : -0.3,
+                        mb: -0.3,
                     }}
                 >
                     <Typography
@@ -443,27 +482,6 @@ export default function AdminOrderCard({
                             {" "}• {paymentMethod}
                         </span>
                     </Typography>
-
-                    {activeKey === "in_progress" &&
-                        o.status === "sent" && (
-                            <Typography
-                                sx={{
-                                    flexShrink: 0,
-                                    color: "#e65100",
-                                    fontSize: {
-                                        xs: "0.66rem",
-                                        sm: "0.74rem",
-                                    },
-                                    fontWeight: 800,
-                                    letterSpacing: "0.04em",
-                                    textAlign: "right",
-                                    whiteSpace: "nowrap",
-                                    transform: "translate(-5px, -0.1px)",
-                                }}
-                            >
-                                Awaiting delivery confirmation
-                            </Typography>
-                        )}
                 </Stack>
             </Stack>
         </Paper>

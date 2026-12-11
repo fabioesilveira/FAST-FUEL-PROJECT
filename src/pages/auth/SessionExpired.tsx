@@ -25,7 +25,7 @@ export default function SessionExpired() {
                 justifyContent: "center",
                 alignItems: "flex-start",
                 px: 2,
-                pt: { xs: "180px", sm: "200px" },
+                pt: { xs: "180px", sm: "210px" },
                 bgcolor: "#ffffff",
             }}
         >
