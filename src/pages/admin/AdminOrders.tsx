@@ -614,7 +614,7 @@ export default function AdminOrders() {
                                             disabled={selectableItems.length === 0}
                                             sx={{
                                                 width: 125,
-                                                height: 42,
+                                                height: 40,
                                                 borderRadius: 1,
                                                 textTransform: "none",
                                                 fontWeight: 700,
@@ -637,7 +637,7 @@ export default function AdminOrders() {
                                             disabled={selectedOrderIds.length === 0}
                                             sx={{
                                                 width: 125,
-                                                height: 42,
+                                                height: 40,
                                                 borderRadius: 1,
                                                 textTransform: "none",
                                                 fontWeight: 800,

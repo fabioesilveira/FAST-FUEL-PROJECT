@@ -160,24 +160,39 @@ export default function AdminOrderCard({
 
                             {activeKey === "in_progress" &&
                                 o.status === "sent" && (
-                                    <Box
-                                        component="span"
-                                        sx={{
-                                            ml: 0.8,
-                                            color: "#e65100",
-                                            fontWeight: 800,
-                                            fontSize: {
-                                                xs: "0.58rem",
-                                                sm: "0.66rem",
-                                            },
-                                            letterSpacing: "0.06em",
-                                            textTransform: "uppercase",
-                                            verticalAlign: "middle",
-                                            whiteSpace: "nowrap",
-                                        }}
-                                    >
-                                        Awaiting delivery confirmation
-                                    </Box>
+                                    <>
+                                        <Box
+                                            component="span"
+                                            sx={{
+                                                ml: 0.8,
+                                                color: "rgba(0,0,0,0.35)",
+                                                fontWeight: 800,
+                                                fontSize: "0.72rem",
+                                                verticalAlign: "middle",
+                                            }}
+                                        >
+                                            •
+                                        </Box>
+
+                                        <Box
+                                            component="span"
+                                            sx={{
+                                                ml: 0.8,
+                                                color: "#f06612",
+                                                fontWeight: 800,
+                                                fontSize: {
+                                                    xs: "0.58rem",
+                                                    sm: "0.66rem",
+                                                },
+                                                letterSpacing: "0.06em",
+                                                textTransform: "uppercase",
+                                                verticalAlign: "middle",
+                                                whiteSpace: "nowrap",
+                                            }}
+                                        >
+                                            Awaiting delivery confirmation
+                                        </Box>
+                                    </>
                                 )}
 
                             {isNewOrder && (
@@ -281,24 +296,39 @@ export default function AdminOrderCard({
 
                         {activeKey === "in_progress" &&
                             o.status === "sent" && (
-                                <Box
-                                    component="span"
-                                    sx={{
-                                        ml: 0.8,
-                                        color: "#e65100",
-                                        fontWeight: 800,
-                                        fontSize: {
-                                            xs: "0.58rem",
-                                            sm: "0.66rem",
-                                        },
-                                        letterSpacing: "0.06em",
-                                        textTransform: "uppercase",
-                                        verticalAlign: "middle",
-                                        whiteSpace: "nowrap",
-                                    }}
-                                >
-                                    Awaiting delivery confirmation
-                                </Box>
+                                <>
+                                    <Box
+                                        component="span"
+                                        sx={{
+                                            ml: 0.8,
+                                            color: "rgba(0,0,0,0.35)",
+                                            fontWeight: 800,
+                                            fontSize: "0.72rem",
+                                            verticalAlign: "middle",
+                                        }}
+                                    >
+                                        •
+                                    </Box>
+
+                                    <Box
+                                        component="span"
+                                        sx={{
+                                            ml: 0.8,
+                                            color: "#f06612",
+                                            fontWeight: 800,
+                                            fontSize: {
+                                                xs: "0.58rem",
+                                                sm: "0.66rem",
+                                            },
+                                            letterSpacing: "0.06em",
+                                            textTransform: "uppercase",
+                                            verticalAlign: "middle",
+                                            whiteSpace: "nowrap",
+                                        }}
+                                    >
+                                        Awaiting delivery confirmation
+                                    </Box>
+                                </>
                             )}
 
                         {isNewOrder && (
@@ -451,7 +481,7 @@ export default function AdminOrderCard({
                     gap={1.5}
                     sx={{
                         mt: 1.1,
-                        mb: -0.3,
+                        mb: 0.1,
                     }}
                 >
                     <Typography
