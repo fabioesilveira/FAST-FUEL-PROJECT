@@ -325,12 +325,14 @@ export default function AdminOrders() {
                                             onClick={handleBulkUpdateStatus}
                                             disabled={selectedOrderIds.length === 0}
                                             sx={{
-                                                width: 115,
+                                                width: 130,
                                                 height: 40,
                                                 flexShrink: 0,
                                                 borderRadius: "8px",
                                                 textTransform: "none",
                                                 fontWeight: 800,
+                                                fontSize: "0.68rem",
+                                                whiteSpace: "nowrap",
                                                 bgcolor: "#1e5bb8",
 
                                                 "&:hover": {
