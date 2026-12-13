@@ -263,7 +263,7 @@ export default function AdminMessages() {
                                             width: 115,
                                             height: 40,
                                             flexShrink: 0,
-                                            borderRadius: 2,
+                                            borderRadius: "8px",
                                             textTransform: "none",
                                             fontWeight: 800,
                                             bgcolor: "#1e5bb8",
@@ -583,7 +583,7 @@ export default function AdminMessages() {
                                             sx={{
                                                 width: 125,
                                                 height: 40,
-                                                borderRadius: 1.4,
+                                                borderRadius: "8px",
                                                 textTransform: "none",
                                                 fontWeight: 700,
                                                 borderColor: "#1e5bb8",
@@ -606,7 +606,7 @@ export default function AdminMessages() {
                                             sx={{
                                                 width: 125,
                                                 height: 40,
-                                                borderRadius: 1.4,
+                                                borderRadius: "8px",
                                                 textTransform: "none",
                                                 fontWeight: 800,
                                                 bgcolor: "#1e5bb8",

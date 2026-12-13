@@ -94,6 +94,7 @@ export default function AdminMessageCard({
                 >
                     <Typography
                         sx={{
+                            mt: 0.35,
                             fontSize: { xs: 17, md: 18 },
                             fontWeight: 900,
                             color: "#1e5bb8",
@@ -215,7 +216,7 @@ export default function AdminMessageCard({
                 </Stack>
 
                 {/* NAME / EMAIL / PHONE */}
-                <Box sx={{ mt: 1.1 }}>
+                <Box sx={{ mt: 1.3 }}>
                     <Stack spacing={0.15}>
                         <Box sx={{ mt: 0 }}>
                             {/* desktop */}
