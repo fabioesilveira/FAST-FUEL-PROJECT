@@ -358,6 +358,8 @@ export default function AdminMessages() {
                                                             borderRadius: "50%",
                                                             color: "#0d47a1",
                                                             fontWeight: 800,
+                                                            fontSize: "0.68rem",
+                                                            whiteSpace: "nowrap",
                                                             px: 0,
                                                             ...(pageNumber === page && {
                                                                 bgcolor: "rgba(230,81,0,0.18)",
@@ -586,6 +588,8 @@ export default function AdminMessages() {
                                                 borderRadius: "8px",
                                                 textTransform: "none",
                                                 fontWeight: 700,
+                                                fontSize: "0.875rem",
+                                                whiteSpace: "nowrap",
                                                 borderColor: "#1e5bb8",
                                                 color: "#1e5bb8",
                                                 bgcolor: "rgba(30, 91, 184, 0.12)",
