@@ -666,7 +666,7 @@ export default function AdminOrders() {
                                                 fontWeight: 700,
                                                 borderColor: "#1e5bb8",
                                                 color: "#1e5bb8",
-                                                bgcolor: "rgba(30, 91, 184, 0.10)",
+                                                bgcolor: "rgba(30, 91, 184, 0.09)",
 
                                                 "&:hover": {
                                                     bgcolor: "rgba(30, 91, 184, 0.18)",

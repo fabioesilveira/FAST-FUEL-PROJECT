@@ -43,6 +43,7 @@ export default function AdminMessages() {
     const [emailFilter, setEmailFilter] = useState("");
     const [items, setItems] = useState<ContactMsg[]>([]);
     const [loading, setLoading] = useState(false);
+    const [selectedMessageIds, setSelectedMessageIds] = useState<number[]>([]);
 
     const [tsAnchorEl, setTsAnchorEl] = useState<null | HTMLElement>(null);
     const [tsMsgId, setTsMsgId] = useState<number | null>(null);
@@ -62,6 +63,36 @@ export default function AdminMessages() {
         (page - 1) * MESSAGES_PER_PAGE,
         page * MESSAGES_PER_PAGE
     );
+
+    const selectableItems =
+        activeKey === "received"
+            ? paginatedItems
+            : [];
+
+    const allSelected =
+        selectableItems.length > 0 &&
+        selectableItems.every((m) =>
+            selectedMessageIds.includes(m.id)
+        );
+
+    function handleSelectAll() {
+        if (allSelected) {
+            setSelectedMessageIds([]);
+            return;
+        }
+
+        setSelectedMessageIds(
+            selectableItems.map((m) => m.id)
+        );
+    }
+
+    function handleToggleSelected(id: number) {
+        setSelectedMessageIds((prev) =>
+            prev.includes(id)
+                ? prev.filter((messageId) => messageId !== id)
+                : [...prev, id]
+        );
+    }
 
     const openTsMenu = (e: MouseEvent<HTMLElement>, msgId: number) => {
         setTsAnchorEl(e.currentTarget);
@@ -141,14 +172,25 @@ export default function AdminMessages() {
         setPage(1);
     }, [activeKey, emailFilter]);
 
+    useEffect(() => {
+        setSelectedMessageIds([]);
+    }, [activeKey, emailFilter, page]);
 
-    async function markAsAnswered(id: number) {
+    async function handleBulkAnswered() {
+        if (selectedMessageIds.length === 0) return;
+
         try {
-            await api.patch(`${API}/${id}/reply`);
-            setItems((prev) => prev.filter((m) => m.id !== id));
+            await Promise.all(
+                selectedMessageIds.map((id) =>
+                    api.patch(`${API}/${id}/reply`)
+                )
+            );
+
+            setSelectedMessageIds([]);
+            await fetchMessages();
         } catch (e) {
             console.error(e);
-            alert("Failed to mark as answered");
+            alert("Failed to mark messages as answered");
         }
     }
 
@@ -194,14 +236,50 @@ export default function AdminMessages() {
                         </Tabs>
 
                         <Box sx={{ mt: 1.5 }}>
-                            <TextField
-                                size="small"
-                                label="Filter by email"
-                                value={emailFilter}
-                                onChange={(e) => setEmailFilter(e.target.value)}
-                                sx={tfBlueLabelSx}
-                                fullWidth
-                            />
+                            <Stack
+                                direction="row"
+                                spacing={1}
+                                alignItems="center"
+                            >
+                                <TextField
+                                    size="small"
+                                    label="Filter by email"
+                                    value={emailFilter}
+                                    onChange={(e) => setEmailFilter(e.target.value)}
+                                    sx={[
+                                        tfBlueLabelSx,
+                                        {
+                                            flex: 1,
+                                        },
+                                    ]}
+                                />
+
+                                {activeKey === "received" && (
+                                    <Button
+                                        variant="contained"
+                                        onClick={handleBulkAnswered}
+                                        disabled={selectedMessageIds.length === 0}
+                                        sx={{
+                                            width: 115,
+                                            height: 40,
+                                            flexShrink: 0,
+                                            borderRadius: 2,
+                                            textTransform: "none",
+                                            fontWeight: 800,
+                                            bgcolor: "#1e5bb8",
+
+                                            "&:hover": {
+                                                bgcolor: "#164a96",
+                                            },
+                                        }}
+                                    >
+                                        {`Answered${selectedMessageIds.length
+                                            ? ` (${selectedMessageIds.length})`
+                                            : ""
+                                            }`}
+                                    </Button>
+                                )}
+                            </Stack>
                         </Box>
 
                         <Divider sx={{ my: 1.6, borderColor: "rgba(0, 0, 0, 0.45)" }} />
@@ -248,8 +326,9 @@ export default function AdminMessages() {
                                         key={m.id}
                                         message={m}
                                         activeKey={activeKey}
+                                        selected={selectedMessageIds.includes(m.id)}
+                                        onToggleSelected={handleToggleSelected}
                                         onOpenTimeline={openTsMenu}
-                                        onMarkAsAnswered={markAsAnswered}
                                     />
                                 ))}
                                 {pageCount > 1 && (
@@ -474,14 +553,76 @@ export default function AdminMessages() {
                                 justifyContent="space-between"
                                 sx={{ mt: { xs: -2, sm: 0.5 } }}
                             >
-
                                 <TextField
                                     size="small"
                                     label="Filter by email"
                                     value={emailFilter}
                                     onChange={(e) => setEmailFilter(e.target.value)}
-                                    sx={[tfBlueLabelSx, { width: { xs: "100%", sm: 320 } }]}
+                                    sx={[
+                                        tfBlueLabelSx,
+                                        {
+                                            width: {
+                                                xs: "100%",
+                                                sm: 320,
+                                            },
+                                        },
+                                    ]}
                                 />
+
+                                {activeKey === "received" && (
+                                    <Stack
+                                        direction="row"
+                                        spacing={1}
+                                        alignItems="center"
+                                        justifyContent="flex-end"
+                                    >
+                                        <Button
+                                            variant="outlined"
+                                            onClick={handleSelectAll}
+                                            disabled={selectableItems.length === 0}
+                                            sx={{
+                                                width: 125,
+                                                height: 40,
+                                                borderRadius: 1.4,
+                                                textTransform: "none",
+                                                fontWeight: 700,
+                                                borderColor: "#1e5bb8",
+                                                color: "#1e5bb8",
+                                                bgcolor: "rgba(30, 91, 184, 0.12)",
+
+                                                "&:hover": {
+                                                    bgcolor: "rgba(30, 91, 184, 0.18)",
+                                                    borderColor: "#1e5bb8",
+                                                },
+                                            }}
+                                        >
+                                            {allSelected ? "Clear all" : "Select all"}
+                                        </Button>
+
+                                        <Button
+                                            variant="contained"
+                                            onClick={handleBulkAnswered}
+                                            disabled={selectedMessageIds.length === 0}
+                                            sx={{
+                                                width: 125,
+                                                height: 40,
+                                                borderRadius: 1.4,
+                                                textTransform: "none",
+                                                fontWeight: 800,
+                                                bgcolor: "#1e5bb8",
+
+                                                "&:hover": {
+                                                    bgcolor: "#164a96",
+                                                },
+                                            }}
+                                        >
+                                            {`Answered${selectedMessageIds.length
+                                                ? ` (${selectedMessageIds.length})`
+                                                : ""
+                                                }`}
+                                        </Button>
+                                    </Stack>
+                                )}
                             </Stack>
 
                             <Divider />
@@ -532,8 +673,9 @@ export default function AdminMessages() {
                                                 key={m.id}
                                                 message={m}
                                                 activeKey={activeKey}
+                                                selected={selectedMessageIds.includes(m.id)}
+                                                onToggleSelected={handleToggleSelected}
                                                 onOpenTimeline={openTsMenu}
-                                                onMarkAsAnswered={markAsAnswered}
                                             />
                                         ))}
                                         {pageCount > 1 && (

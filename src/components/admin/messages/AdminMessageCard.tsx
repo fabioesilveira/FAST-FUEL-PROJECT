@@ -3,6 +3,7 @@ import {
     Box,
     Button,
     Paper,
+    Checkbox,
     Stack,
     Typography,
 } from "@mui/material";
@@ -26,19 +27,21 @@ type Props = {
 
     activeKey: "received" | "answered" | "contact";
 
+    selected: boolean;
+    onToggleSelected: (id: number) => void;
+
     onOpenTimeline: (
         e: React.MouseEvent<HTMLElement>,
         msgId: number
     ) => void;
-
-    onMarkAsAnswered: (id: number) => void;
 };
 
 export default function AdminMessageCard({
     message: m,
     activeKey,
+    selected,
+    onToggleSelected,
     onOpenTimeline,
-    onMarkAsAnswered,
 }: Props) {
     const [isNewMessage, setIsNewMessage] = useState(false);
 
@@ -139,35 +142,6 @@ export default function AdminMessageCard({
                         gap={0.6}
                         sx={{ flexShrink: 0, mt: 0.15 }}
                     >
-                        {activeKey === "received" && (
-                            <Button
-                                variant="contained"
-                                onClick={() => onMarkAsAnswered(m.id)}
-                                sx={{
-                                    flexShrink: 0,
-                                    minWidth: { xs: 76, sm: 88 },
-                                    height: { xs: 30, sm: 32 },
-                                    px: 1.8,
-                                    borderRadius: 999,
-                                    bgcolor: "#1e5bb8",
-                                    color: "#ffffff",
-                                    fontWeight: 800,
-                                    transform: "translateY(-3px)",
-                                    textTransform: "none",
-                                    fontSize: {
-                                        xs: "0.72rem",
-                                        sm: "0.78rem",
-                                    },
-                                    letterSpacing: "0.01em",
-
-                                    "&:hover": {
-                                        bgcolor: "#164a96",
-                                    },
-                                }}
-                            >
-                                Answered
-                            </Button>
-                        )}
 
                         <Button
                             size="small"
@@ -217,6 +191,26 @@ export default function AdminMessageCard({
                         >
                             Timeline
                         </Button>
+
+                        {activeKey === "received" && (
+                            <Checkbox
+                                checked={selected}
+                                onChange={() => onToggleSelected(m.id)}
+                                size="small"
+                                sx={{
+                                    p: 0.3,
+                                    color: "#1e5bb8",
+                                    transform: {
+                                        xs: "translateY(-7px)",
+                                        md: "translateY(-6px)",
+                                    },
+
+                                    "&.Mui-checked": {
+                                        color: "#1e5bb8",
+                                    },
+                                }}
+                            />
+                        )}
                     </Stack>
                 </Stack>
 
