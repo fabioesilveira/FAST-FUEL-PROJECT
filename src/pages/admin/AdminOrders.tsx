@@ -331,7 +331,7 @@ export default function AdminOrders() {
                                                 borderRadius: "8px",
                                                 textTransform: "none",
                                                 fontWeight: 800,
-                                                fontSize: "0.68rem",
+                                                fontSize: "0.70rem",
                                                 whiteSpace: "nowrap",
                                                 bgcolor: "#1e5bb8",
 
