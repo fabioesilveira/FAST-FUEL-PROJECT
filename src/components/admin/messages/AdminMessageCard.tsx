@@ -300,7 +300,7 @@ export default function AdminMessageCard({
                 </Box>
 
                 {/* MESSAGE */}
-                <Box sx={{ mt: 0.9, mb: 0.08 }}>
+                <Box sx={{ mt: 0.9, mb: 0.06 }}>
                     <Typography
                         sx={{
                             color: "#333",
