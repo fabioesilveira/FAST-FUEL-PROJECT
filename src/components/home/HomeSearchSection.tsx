@@ -395,21 +395,32 @@ export default function HomeSearchSection({
                                         onClick={showPreviousResult}
                                         aria-label="Previous product"
                                         sx={{
-                                            width: 44,
-                                            height: 44,
+                                            width: 40,
+                                            height: 40,
                                             flexShrink: 0,
                                             mr: 0.6,
+
                                             color: "#0d47a1",
-                                            bgcolor: "rgba(13, 71, 161, 0.08)",
-                                            border: "1px solid rgba(13, 71, 161, 0.16)",
+                                            bgcolor: "transparent",
+                                            border: "none",
+                                            borderRadius: 1.5,
+
+                                            boxShadow: "0 3px 8px rgba(13, 71, 161, 0.18)",
+
+                                            transition:
+                                                "transform 160ms ease, box-shadow 160ms ease, color 160ms ease",
+
                                             "&:hover": {
-                                                bgcolor: "rgba(13, 71, 161, 0.14)",
+                                                bgcolor: "transparent",
+                                                color: "#163f82",
+                                                transform: "scale(1.12)",
+                                                boxShadow: "0 5px 12px rgba(13, 71, 161, 0.26)",
                                             },
                                         }}
                                     >
                                         <ArrowBackIosNewRoundedIcon
                                             sx={{
-                                                fontSize: 18,
+                                                fontSize: 27,
                                                 mr: 0.18,
                                             }}
                                         />
@@ -448,21 +459,32 @@ export default function HomeSearchSection({
                                         onClick={showNextResult}
                                         aria-label="Next product"
                                         sx={{
-                                            width: 44,
-                                            height: 44,
+                                            width: 40,
+                                            height: 40,
                                             flexShrink: 0,
                                             ml: 0.6,
+
                                             color: "#0d47a1",
-                                            bgcolor: "rgba(13, 71, 161, 0.08)",
-                                            border: "1px solid rgba(13, 71, 161, 0.16)",
+                                            bgcolor: "transparent",
+                                            border: "none",
+                                            borderRadius: 1.5,
+
+                                            boxShadow: "0 3px 8px rgba(13, 71, 161, 0.18)",
+
+                                            transition:
+                                                "transform 160ms ease, box-shadow 160ms ease, color 160ms ease",
+
                                             "&:hover": {
-                                                bgcolor: "rgba(13, 71, 161, 0.14)",
+                                                bgcolor: "transparent",
+                                                color: "#163f82",
+                                                transform: "scale(1.12)",
+                                                boxShadow: "0 5px 12px rgba(13, 71, 161, 0.26)",
                                             },
                                         }}
                                     >
                                         <ArrowForwardIosRoundedIcon
                                             sx={{
-                                                fontSize: 18,
+                                                fontSize: 27,
                                                 ml: 0.18,
                                             }}
                                         />
