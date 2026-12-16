@@ -194,7 +194,17 @@ export default function NavbarAdmin() {
                                 (e.currentTarget as HTMLButtonElement).blur()
                             }
                             onClick={() => navigate("/admin/messages")}
-                            startIcon={<EmailIcon />}
+                            startIcon={
+                                <EmailIcon
+                                    sx={{
+                                        fontSize: {
+                                            xs: "16px !important",
+                                            sm: "16px !important",
+                                            md: "18px !important",
+                                        },
+                                    }}
+                                />
+                            }
                             sx={actionBtnSx}
                         >
                             Messages
