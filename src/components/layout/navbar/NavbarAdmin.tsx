@@ -197,11 +197,7 @@ export default function NavbarAdmin() {
                             startIcon={
                                 <EmailIcon
                                     sx={{
-                                        fontSize: {
-                                            xs: "16px !important",
-                                            sm: "16px !important",
-                                            md: "18px !important",
-                                        },
+                                        fontSize: "19px !important",
                                     }}
                                 />
                             }
