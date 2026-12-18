@@ -127,7 +127,7 @@ export default function HomeMiniCard({
                 <Box
                     sx={{
                         width: "100%",
-                        borderRadius: "14px",
+                        borderRadius: "13px",
                         border: "1.5px solid #e65100",
                         backgroundColor: "#fff3e0",
                         boxShadow: "0 4px 10px rgba(230, 81, 0, 0.22)",

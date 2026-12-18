@@ -5,11 +5,13 @@ import { useNavigate } from "react-router-dom";
 
 type MobileContactBubbleProps = {
   isHidden: boolean;
+  showOnDesktop?: boolean;
 };
 
 const MobileContactBubble = styled("button", {
-  shouldForwardProp: (prop) => prop !== "isHidden",
-})<MobileContactBubbleProps>(({ theme, isHidden }) => ({
+  shouldForwardProp: (prop) =>
+    prop !== "isHidden" && prop !== "showOnDesktop",
+})<MobileContactBubbleProps>(({ theme, isHidden, showOnDesktop }) => ({
   position: "fixed",
   right: 14,
   bottom: 150,
@@ -58,16 +60,22 @@ const MobileContactBubble = styled("button", {
   },
 
   [theme.breakpoints.up("sm")]: {
-    display: "none",
+    display: showOnDesktop ? "grid" : "none",
+    right: 100,
+    bottom: 165,
+    width: 58,
+    height: 58,
   },
 }));
 
 type FloatingContactMobileProps = {
   driveModeActive: boolean;
+  showOnDesktop?: boolean;
 };
 
 export default function FloatingContactMobile({
   driveModeActive,
+  showOnDesktop = false,
 }: FloatingContactMobileProps) {
   const navigate = useNavigate();
   const [isHidden, setIsHidden] = useState(false);
@@ -97,6 +105,7 @@ export default function FloatingContactMobile({
     <MobileContactBubble
       type="button"
       isHidden={isHidden}
+      showOnDesktop={showOnDesktop}
       onPointerUp={(event) => event.currentTarget.blur()}
       onClick={() => navigate("/contact-us")}
       aria-label="Contact us"
@@ -106,7 +115,10 @@ export default function FloatingContactMobile({
       <EmailIcon
         sx={{
           color: "#ffe0c7",
-          fontSize: 25.5,
+          fontSize: {
+            xs: 25.5,
+            sm: 28,
+          },
         }}
       />
     </MobileContactBubble>

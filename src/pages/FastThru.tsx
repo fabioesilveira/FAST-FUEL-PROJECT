@@ -25,7 +25,6 @@ import FastThruOrderPanel from "../components/home/FastThruOrderPanel";
 import FastThruFooter from "../components/layout/footer/FastThruFooter";
 import HomeSearchSection from "../components/home/HomeSearchSection";
 
-import FloatingContact from "../components/layout/contact/FloatingContact";
 import FloatingContactMobile from "../components/layout/contact/FloatingContactMobile";
 
 import { api } from "../api";
@@ -344,13 +343,10 @@ export default function FastThru() {
                         />
                     </Container>
 
-                    {isMobile ? (
-                        <FloatingContactMobile
-                            driveModeActive
-                        />
-                    ) : (
-                        <FloatingContact />
-                    )}
+                    <FloatingContactMobile
+                        driveModeActive
+                        showOnDesktop
+                    />
 
                     {isMobile && (
                         <NavFooter
